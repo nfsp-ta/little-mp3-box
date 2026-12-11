@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music box converter</title>
+  <meta name="description" content="Turn songs and pictures into files for the little music box. Works offline; nothing is uploaded.">
+  <meta name="theme-color" content="#3b5bab">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Music box converter</h1>
+    <p>Turn songs and pictures into files for the music box's SD card. Everything happens on this
+      device: nothing is uploaded, and it keeps working without an internet connection.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2><span class="step">1</span> Add songs and pictures</h2>
+      <label id="drop" class="drop" tabindex="0">
+        <input id="files" type="file" multiple accept="audio/*,image/*,.mp3,.m4a,.ogg,.opus,.flac,.wav,.gif,.png,.jpg,.jpeg,.bmp,.webp">
+        <strong>Choose songs and pictures</strong>
+        <span>or drop them here. A picture with the same name as a song goes with it.</span>
+      </label>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section class="panel">
+      <h2><span class="step">2</span> Check the songs</h2>
+      <p class="hint">They play in this order. The preview shows each picture as the music box
+        will. A song without a picture shows a music note.</p>
+      <div id="songs"><p class="empty">No songs yet.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step">3</span> Save for the SD card</h2>
+      <div class="settings field">
+        <label><input id="even" type="checkbox" checked> Make all songs about as loud</label>
+        <label>Sound quality
+          <select id="rate">
+            <option value="22050" selected>Normal (22 kHz, about 160 MB per hour)</option>
+            <option value="44100">High (44 kHz, about 320 MB per hour)</option>
+          </select>
+        </label>
+      </div>
+      <button id="save" class="primary" disabled>Save for the SD card</button>
+      <p id="working" hidden><span id="working-text"></span>
+        <progress id="progress" max="1" value="0"></progress></p>
+      <ol class="howto">
+        <li>Unzip the file you just saved.</li>
+        <li>Delete the old songs and pictures from the SD card (keep <code>settings.txt</code>).</li>
+        <li>Copy everything from the unzipped folder to the top level of the SD card, not into a
+          folder.</li>
+      </ol>
+    </section>
+  </main>
+
+  <template id="song-template">
+    <article class="song">
+      <canvas width="128" height="64" aria-label="Picture preview"></canvas>
+      <div>
+        <div class="head">
+          <span class="number"></span>
+          <input class="name" maxlength="60" aria-label="Song name">
+          <button class="up" title="Play earlier" aria-label="Move up">↑</button>
+          <button class="down" title="Play later" aria-label="Move down">↓</button>
+          <button class="remove" title="Remove" aria-label="Remove">✕</button>
+        </div>
+        <p class="file"></p>
+        <div class="options">
+          <label>Picture <select class="picture"></select></label>
+        </div>
+        <div class="options look">
+          <label>Shape
+            <select class="fit">
+              <option value="whole">Whole picture</option>
+              <option value="fill">Fill the screen</option>
+            </select>
+          </label>
+          <label>Shading
+            <select class="dither">
+              <option value="auto">Automatic</option>
+              <option value="none">Black and white</option>
+              <option value="diffuse">Dots (photos)</option>
+              <option value="pattern">Pattern (animations)</option>
+            </select>
+          </label>
+          <label><input class="invert" type="checkbox"> Swap black and white</label>
+          <label>Brightness <input class="brightness" type="range" min="-60" max="60" value="0"></label>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
