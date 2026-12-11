@@ -6,8 +6,16 @@
 //! briefly over the picture, and so does volume, which cycles quiet, medium, loud. At the end of a
 //! song the next one plays. A song whose WAV can't be played is skipped. With no card, or no
 //! songs on it, the screen shows a card icon, and the next press looks at the card again.
+//!
+//! Headphones (PLAN.MD section 4): plugging them in turns the speaker amp off and switches to the
+//! headphone volume levels. Built with the `volume-cycles-output` feature (Plan B), nothing is
+//! sensed and the volume button cycles speaker loud, medium, quiet, then headphones loud, medium,
+//! quiet. The amp is on only while playing to the speaker, and goes off a moment after a pause.
+//!
+//! The song, volume and output are saved to settings.txt a few seconds after they change, but only
+//! while paused or between songs (PLAN.MD section 7).
 
-use embassy_futures::select::{Either3, select3};
+use embassy_futures::select::{Either4, select4};
 use embassy_time::{Duration, Instant, Timer};
 
 use crate::audio::UNITY;
@@ -18,12 +26,19 @@ use crate::icons::{self, Icon};
 use crate::led;
 use crate::link::{FRAME, REPLIES, REQUESTS, Reply, Request};
 use crate::log;
+use crate::output::{Amp, HEADPHONES};
 
 /// How long an icon shows over the picture after a press.
 const OVERLAY: Duration = Duration::from_millis(900);
 /// Speaker gains for quiet, medium and loud. "Loud" is full scale; the trim pot in front of the
 /// amp sets how loud that really is (PLAN.MD section 3).
 const SPEAKER_GAINS: [u16; 3] = [UNITY / 4, UNITY / 2, UNITY];
+/// Headphone gains. "Loud" is capped in hardware by the series resistor to the jack.
+const HEADPHONE_GAINS: [u16; 3] = [UNITY / 4, UNITY / 2, UNITY];
+/// The amp stays on this long after a pause, so a quick pause and play doesn't pop twice.
+const AMP_HOLD: Duration = Duration::from_millis(1500);
+/// Settings are saved this long after the last change.
+const SAVE_AFTER: Duration = Duration::from_secs(3);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Card {
@@ -46,7 +61,13 @@ pub struct Ui {
     /// Songs skipped in a row, so a card of only bad songs doesn't loop forever.
     skipped: u16,
     volume: u8,
+    headphones: bool,
     playing: bool,
+    amp: Amp,
+    amp_off_at: Option<Instant>,
+    /// The song, volume or output changed since settings.txt was written; save it then.
+    save_at: Option<Instant>,
+    dirty: bool,
     /// Frames in the current song's picture.
     frames: u16,
     /// The frame on screen, and when to ask for the next one (while playing an animation).
@@ -62,7 +83,7 @@ pub struct Ui {
 }
 
 impl Ui {
-    pub fn new(display: Option<Display>) -> Ui {
+    pub fn new(display: Option<Display>, amp: Amp) -> Ui {
         Ui {
             display,
             card: Card::Scanning,
@@ -71,7 +92,12 @@ impl Ui {
             direction: 1,
             skipped: 0,
             volume: 1,
+            headphones: false,
             playing: false,
+            amp,
+            amp_off_at: None,
+            save_at: None,
+            dirty: false,
             frames: 0,
             frame: 0,
             next_frame: None,
@@ -85,28 +111,49 @@ impl Ui {
     pub async fn run(&mut self) -> ! {
         self.scan().await;
         loop {
-            match select3(
+            match select4(
                 PRESSES.receive(),
                 REPLIES.receive(),
+                HEADPHONES.wait(),
                 Timer::at(self.deadline()),
             )
             .await
             {
-                Either3::First(button) => self.press(button).await,
-                Either3::Second(reply) => self.reply(reply).await,
-                Either3::Third(()) => self.timers().await,
+                Either4::First(button) => self.press(button).await,
+                Either4::Second(reply) => self.reply(reply).await,
+                Either4::Third(plugged) => self.headphones_changed(plugged).await,
+                Either4::Fourth(()) => self.timers().await,
             }
         }
     }
 
     /// The next time something is due.
     fn deadline(&self) -> Instant {
-        let overlay = self.overlay.map_or(Instant::MAX, |(_, until)| until);
-        overlay.min(self.next_frame.unwrap_or(Instant::MAX))
+        [
+            self.overlay.map(|(_, until)| until),
+            self.next_frame,
+            self.amp_off_at,
+            self.save_at,
+        ]
+        .into_iter()
+        .flatten()
+        .min()
+        .unwrap_or(Instant::MAX)
     }
 
     async fn timers(&mut self) {
         let now = Instant::now();
+        if self.amp_off_at.is_some_and(|at| at <= now) {
+            self.amp_off_at = None;
+            self.amp.set(false);
+        }
+        if self.save_at.is_some_and(|at| at <= now) {
+            self.save_at = None;
+            // While playing, it waits for a pause or the end of the song.
+            if !self.playing {
+                self.save().await;
+            }
+        }
         if self.overlay.is_some_and(|(_, until)| until <= now) {
             self.overlay = None;
             self.redraw().await;
@@ -125,6 +172,7 @@ impl Ui {
     async fn scan(&mut self) {
         self.card = Card::Scanning;
         self.playing = false;
+        self.update_amp();
         led::set(led::State::Busy);
         REQUESTS.send(Request::Scan).await;
     }
@@ -151,15 +199,87 @@ impl Ui {
                 }
             }
             Button::Volume => {
-                self.volume = (self.volume + 1) % 3;
+                if cfg!(feature = "volume-cycles-output") {
+                    // Speaker loud, medium, quiet, then headphones loud, medium, quiet.
+                    if self.volume == 0 {
+                        self.headphones = !self.headphones;
+                        self.volume = 2;
+                    } else {
+                        self.volume -= 1;
+                    }
+                    self.update_amp();
+                } else {
+                    self.volume = (self.volume + 1) % 3;
+                }
                 self.send_gain().await;
-                self.show_overlay(Icon::Volume(self.volume)).await;
+                self.changed();
+                self.show_overlay(self.volume_icon()).await;
             }
         }
     }
 
+    fn volume_icon(&self) -> Icon {
+        if self.headphones {
+            Icon::HeadphoneVolume(self.volume)
+        } else {
+            Icon::Volume(self.volume)
+        }
+    }
+
+    async fn headphones_changed(&mut self, plugged: bool) {
+        if cfg!(feature = "volume-cycles-output") || plugged == self.headphones {
+            return;
+        }
+        self.headphones = plugged;
+        self.update_amp();
+        self.send_gain().await;
+        if self.card == Card::Ready {
+            let icon = if plugged {
+                Icon::Headphones
+            } else {
+                self.volume_icon()
+            };
+            self.show_overlay(icon).await;
+        }
+    }
+
+    /// The amp is on while playing to the speaker. After a pause it stays on for a moment;
+    /// with headphones in it goes off at once.
+    fn update_amp(&mut self) {
+        if self.playing && !self.headphones {
+            self.amp_off_at = None;
+            self.amp.set(true);
+        } else if self.headphones {
+            self.amp_off_at = None;
+            self.amp.set(false);
+        } else if self.amp_off_at.is_none() {
+            self.amp_off_at = Some(Instant::now() + AMP_HOLD);
+        }
+    }
+
+    /// The song, volume or output changed: save them once things are quiet.
+    fn changed(&mut self) {
+        self.dirty = true;
+        self.save_at = Some(Instant::now() + SAVE_AFTER);
+    }
+
+    async fn save(&mut self) {
+        if !self.dirty || self.card != Card::Ready {
+            return;
+        }
+        self.dirty = false;
+        REQUESTS
+            .send(Request::Save {
+                song: self.current,
+                volume: self.volume,
+                headphones: self.headphones,
+            })
+            .await;
+    }
+
     async fn play(&mut self) {
         self.playing = true;
+        self.update_amp();
         led::set(led::State::Playing);
         REQUESTS.send(Request::Play).await;
         self.schedule_frame(0);
@@ -168,13 +288,22 @@ impl Ui {
     async fn pause(&mut self) {
         self.playing = false;
         self.next_frame = None;
+        self.update_amp();
         led::set(led::State::Off);
         REQUESTS.send(Request::Pause).await;
+        if self.dirty {
+            self.save_at = Some(Instant::now() + SAVE_AFTER);
+        }
     }
 
     async fn send_gain(&mut self) {
+        let gains = if self.headphones {
+            HEADPHONE_GAINS
+        } else {
+            SPEAKER_GAINS
+        };
         REQUESTS
-            .send(Request::SetGain(SPEAKER_GAINS[self.volume as usize]))
+            .send(Request::SetGain(gains[self.volume as usize % 3]))
             .await;
     }
 
@@ -187,6 +316,9 @@ impl Ui {
     }
 
     async fn open(&mut self, song: u16) {
+        if song != self.current {
+            self.changed();
+        }
         self.current = song;
         self.frames = 0;
         self.next_frame = None;
@@ -212,9 +344,15 @@ impl Ui {
                 songs,
                 start,
                 volume,
+                headphones,
             } => {
                 self.songs = songs;
                 self.volume = volume;
+                if cfg!(feature = "volume-cycles-output") {
+                    self.headphones = headphones;
+                }
+                self.current = start;
+                self.dirty = false;
                 self.send_gain().await;
                 if songs == 0 {
                     self.card = Card::Empty;
@@ -231,6 +369,7 @@ impl Ui {
                 self.card = Card::Problem;
                 self.playing = false;
                 self.next_frame = None;
+                self.update_amp();
                 self.show_icon(Icon::CardProblem).await;
                 led::set(led::State::CardProblem);
             }
@@ -249,6 +388,7 @@ impl Ui {
                         log!("ui: no song on the card can be played");
                         self.card = Card::Empty;
                         self.playing = false;
+                        self.update_amp();
                         self.show_icon(Icon::EmptyCard).await;
                         led::set(led::State::CardProblem);
                         return;
@@ -294,6 +434,9 @@ impl Ui {
                     self.direction = 1;
                     self.skipped = 0;
                     self.open(self.wrap(1)).await;
+                    // Between songs is a safe moment to write the card.
+                    self.save().await;
+                    self.save_at = None;
                 }
             }
         }

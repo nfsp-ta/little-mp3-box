@@ -105,9 +105,9 @@ impl Card {
         }
     }
 
-    /// Restarts the card and lists its songs, sorted by name. Returns the index of the song in
-    /// settings.txt (0 if none) and the saved volume.
-    pub fn scan(&mut self) -> Result<(u16, u8), Error> {
+    /// Restarts the card and lists its songs, sorted by name. Returns settings.txt: the index of
+    /// its song (0 if none), the volume, and whether the output was headphones.
+    pub fn scan(&mut self) -> Result<(u16, u8, bool), Error> {
         self.unmount();
         self.restart()?;
         let volume = self.volumes.open_raw_volume(VolumeIdx(0))?;
@@ -134,7 +134,7 @@ impl Card {
             self.songs.len(),
             self.songs.get(start).map_or("none", |s| s.name.as_str())
         );
-        Ok((start as u16, saved.volume))
+        Ok((start as u16, saved.volume, saved.headphones))
     }
 
     /// 74+ clocks with CS high at 400 kHz, then the card's own start-up on the next access.
@@ -336,14 +336,24 @@ impl Card {
         self.volumes.read(file, &mut buf[..n])
     }
 
-    /// Writes settings.txt: the song's name and the volume.
-    pub fn save_settings(&mut self, song: usize, volume: u8) -> Result<(), Error> {
+    /// Writes settings.txt: the song's name, the volume and the output.
+    pub fn save_settings(
+        &mut self,
+        song: usize,
+        volume: u8,
+        headphones: bool,
+    ) -> Result<(), Error> {
         let Some((_, root)) = self.mounted else {
             return Ok(());
         };
         let name = self.songs.get(song).map_or("", |s| s.name.as_str());
-        let mut text: String<96> = String::new();
-        let _ = settings::write(&mut text, &settings::Settings { song: name, volume });
+        let mut text: String<128> = String::new();
+        let saved = settings::Settings {
+            song: name,
+            volume,
+            headphones,
+        };
+        let _ = settings::write(&mut text, &saved);
         let file = self.volumes.open_file_in_dir(
             root,
             settings::FILE_NAME,

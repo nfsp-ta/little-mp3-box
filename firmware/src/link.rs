@@ -24,6 +24,13 @@ pub enum Request {
     Pause,
     /// Set the output level: `audio::UNITY` is full scale.
     SetGain(u16),
+    /// Write settings.txt. Only sent while paused or between songs: a write can keep the card
+    /// busy for longer than the audio ring lasts.
+    Save {
+        song: u16,
+        volume: u8,
+        headphones: bool,
+    },
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -34,6 +41,8 @@ pub enum Reply {
         /// The song to start with: the last one played, from settings.txt.
         start: u16,
         volume: u8,
+        /// The output last picked with the volume button (Plan B only).
+        headphones: bool,
     },
     Opened {
         song: u16,

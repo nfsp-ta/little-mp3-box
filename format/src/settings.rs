@@ -4,7 +4,11 @@
 //! ```text
 //! song=02_duck
 //! volume=2
+//! output=speaker
 //! ```
+//!
+//! `output` (speaker or headphones) is only used when the volume button also picks the output
+//! (PLAN.MD section 4, Plan B); otherwise plugging in headphones decides.
 //!
 //! Unknown keys and bad lines are ignored, so a damaged file only loses what it lost.
 
@@ -21,6 +25,7 @@ pub struct Settings<'a> {
     /// The song's base name, without `.wav`. Empty for none.
     pub song: &'a str,
     pub volume: u8,
+    pub headphones: bool,
 }
 
 impl Default for Settings<'_> {
@@ -28,6 +33,7 @@ impl Default for Settings<'_> {
         Settings {
             song: "",
             volume: DEFAULT_VOLUME,
+            headphones: false,
         }
     }
 }
@@ -46,6 +52,7 @@ pub fn read(text: &str) -> Settings<'_> {
                     settings.volume = v.min(VOLUME_STEPS - 1);
                 }
             }
+            "output" => settings.headphones = value == "headphones",
             _ => {}
         }
     }
@@ -53,10 +60,15 @@ pub fn read(text: &str) -> Settings<'_> {
 }
 
 pub fn write(out: &mut impl Write, settings: &Settings) -> fmt::Result {
+    let output = if settings.headphones {
+        "headphones"
+    } else {
+        "speaker"
+    };
     write!(
         out,
-        "song={}\r\nvolume={}\r\n",
-        settings.song, settings.volume
+        "song={}\r\nvolume={}\r\noutput={}\r\n",
+        settings.song, settings.volume, output
     )
 }
 
@@ -65,7 +77,7 @@ mod tests {
     use super::*;
 
     struct Buf {
-        bytes: [u8; 64],
+        bytes: [u8; 96],
         len: usize,
     }
 
@@ -86,9 +98,10 @@ mod tests {
         let s = Settings {
             song: "02_duck",
             volume: 2,
+            headphones: true,
         };
         let mut buf = Buf {
-            bytes: [0; 64],
+            bytes: [0; 96],
             len: 0,
         };
         write(&mut buf, &s).unwrap();
@@ -102,6 +115,8 @@ mod tests {
         let s = read("junk\nvolume = 9\n song= 01 wheels \nother=1");
         assert_eq!(s.volume, 2);
         assert_eq!(s.song, "01 wheels");
+        assert!(!s.headphones);
         assert_eq!(read("volume=x").volume, DEFAULT_VOLUME);
+        assert!(read("output=headphones").headphones);
     }
 }

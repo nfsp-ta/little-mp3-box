@@ -8,6 +8,8 @@
 //! Milestone 2: songs listed from the SD card, each shown by its picture.
 //! Milestone 4: songs play as PWM on GP28, with 3 volume steps.
 //! Milestone 5: animated pictures play while the song plays.
+//! Milestone 6: headphone sense (GP29) and the speaker amp's power switch (GP27).
+//! Milestone 8: the last song and the volume are saved to settings.txt on the card.
 //!
 //! Pins are listed in PLAN.MD, section 2.
 
@@ -23,6 +25,7 @@ mod icons;
 mod led;
 mod link;
 mod log;
+mod output;
 mod player;
 mod sd_spi;
 mod ui;
@@ -114,5 +117,11 @@ async fn main(spawner: Spawner) {
         log!("display: not found");
     }
 
-    Ui::new(display).run().await
+    // Amp power: off until something plays.
+    let amp = output::Amp::new(Output::new(p.PIN_27, Level::Low));
+    // Headphone sense on GP29 (Plan A). Plan B leaves the pin alone.
+    #[cfg(not(feature = "volume-cycles-output"))]
+    spawner.spawn(output::headphone_task(Input::new(p.PIN_29, Pull::Up)).unwrap());
+
+    Ui::new(display, amp).run().await
 }

@@ -70,10 +70,11 @@ impl Player {
                 self.stop();
                 self.info = None;
                 match self.card.scan() {
-                    Ok((start, volume)) => Reply::Scanned {
+                    Ok((start, volume, headphones)) => Reply::Scanned {
                         songs: self.card.songs.len() as u16,
                         start,
                         volume,
+                        headphones,
                     },
                     Err(e) => {
                         log!("card: scan failed: {:?}", e);
@@ -120,6 +121,20 @@ impl Player {
             }
             Request::SetGain(gain) => {
                 self.audio.set_gain(gain);
+                return None;
+            }
+            Request::Save {
+                song,
+                volume,
+                headphones,
+            } => {
+                if self.playing {
+                    log!("settings: not saved while playing");
+                } else if let Err(e) = self.card.save_settings(song as usize, volume, headphones) {
+                    log!("settings: save failed: {:?}", e);
+                } else {
+                    log!("settings: saved");
+                }
                 return None;
             }
         })
