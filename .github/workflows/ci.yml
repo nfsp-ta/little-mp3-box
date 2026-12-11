@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  converter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup target add wasm32-unknown-unknown thumbv6m-none-eabi
+      - name: Check formatting
+        run: cargo fmt --all --check
+      - name: Test
+        run: cargo test -p mp3box-format -p mp3box-converter
+      - name: Lint
+        run: cargo clippy -p mp3box-format -p mp3box-converter --all-targets -- -D warnings
+      - name: Check the format crate builds for the RP2040
+        run: cargo build -p mp3box-format --target thumbv6m-none-eabi
+      - name: Build the web app
+        run: |
+          cargo install wasm-bindgen-cli --version 0.2.129 --locked
+          converter/build-web.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: converter/web
+
+  firmware:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: firmware
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup target add thumbv6m-none-eabi
+      - name: Check formatting
+        run: cargo fmt --check
+      - name: Lint
+        run: cargo clippy --release -- -D warnings
+      - name: Build (Plan B headphones too)
+        run: |
+          cargo build --release --features volume-cycles-output
+          python3 ../tools/elf2uf2.py target/thumbv6m-none-eabi/release/little-mp3-box-firmware little-mp3-box-plan-b.uf2
+      - name: Build
+        run: |
+          cargo build --release
+          python3 ../tools/elf2uf2.py target/thumbv6m-none-eabi/release/little-mp3-box-firmware little-mp3-box.uf2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-uf2
+          path: firmware/*.uf2
+
+  # Publishes the converter with GitHub Pages. Needs Settings > Pages > Source set to "GitHub
+  # Actions".
+  deploy:
+    if: github.event_name == 'push'
+    needs: converter
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

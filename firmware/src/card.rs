@@ -75,6 +75,9 @@ pub struct Card {
     volumes: Volumes,
     mounted: Option<(RawVolume, RawDirectory)>,
     pub songs: Vec<Song, MAX_SONGS>,
+    /// Pictures found while listing, before they are matched to songs. Kept here, not on core
+    /// 1's stack: it is about 10 KB.
+    pictures: Vec<(Name, ShortFileName), MAX_SONGS>,
     open: Open,
     /// A frame being read, before it is handed to core 0.
     pub frame: [u8; FRAME_BYTES],
@@ -97,6 +100,7 @@ impl Card {
             volumes: VolumeManager::new_with_limits(card, Clock, 0),
             mounted: None,
             songs: Vec::new(),
+            pictures: Vec::new(),
             open: Open {
                 wav: None,
                 pic: None,
@@ -166,7 +170,8 @@ impl Card {
     /// Finds every song in the root folder, with its picture if it has one.
     fn list(&mut self, root: RawDirectory) -> Result<(), Error> {
         // Pictures are collected first and matched to songs after, since either can come first.
-        let mut pictures: Vec<(Name, ShortFileName), MAX_SONGS> = Vec::new();
+        let pictures = &mut self.pictures;
+        pictures.clear();
         let mut storage = [0u8; 128];
         let mut lfn = LfnBuffer::new(&mut storage);
         let found = &mut self.songs;
@@ -208,7 +213,8 @@ impl Card {
         self.songs
             .sort_unstable_by(|a, b| songs::compare(&a.name, &b.name));
         for song in self.songs.iter_mut() {
-            song.pic = pictures
+            song.pic = self
+                .pictures
                 .iter()
                 .find(|(base, _)| songs::same(base, &song.name))
                 .map(|(_, short)| short.clone());
