@@ -22,7 +22,7 @@ A very simple MP3 player for a 3-year-old to play favorite songs. One-off build,
 | Small speaker | TBD: impedance and wattage. Plan for 8 ohm, bridged (BTL) |
 | 4x AA | Alkaline, about 6.4 V fresh |
 
-Do not assume any TBD item. Ask, or read the markings, before writing pin definitions or wiring.
+Do not assume any TBD item. Ask, or read the markings, before writing pin definitions or wiring. See `docs/hardware.md` for the parts ID checklist and draft pin map.
 
 ## Power
 
