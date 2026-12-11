@@ -147,7 +147,9 @@ impl Picture {
 
 fn grey_from_rgba(width: usize, height: usize, rgba: &[u8]) -> Grey {
     let pixels = rgba
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .take(width * height)
         .map(|p| {
             let luma = (299 * p[0] as u32 + 587 * p[1] as u32 + 114 * p[2] as u32) / 1000;

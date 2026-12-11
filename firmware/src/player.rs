@@ -213,11 +213,13 @@ impl Player {
             if info.channels == 1 {
                 self.audio.push(
                     bytes
-                        .chunks_exact(2)
-                        .map(|b| i16::from_le_bytes([b[0], b[1]])),
+                        .as_chunks::<2>()
+                        .0
+                        .iter()
+                        .map(|&b| i16::from_le_bytes(b)),
                 );
             } else {
-                self.audio.push(bytes.chunks_exact(4).map(|b| {
+                self.audio.push(bytes.as_chunks::<4>().0.iter().map(|b| {
                     let l = i16::from_le_bytes([b[0], b[1]]) as i32;
                     let r = i16::from_le_bytes([b[2], b[3]]) as i32;
                     ((l + r) / 2) as i16
