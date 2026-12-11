@@ -34,8 +34,4 @@ impl Display {
             crate::log!("display: write failed");
         }
     }
-
-    pub async fn set_on(&mut self, on: bool) {
-        let _ = self.oled.set_display_on(on).await;
-    }
 }
