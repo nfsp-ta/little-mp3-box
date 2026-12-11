@@ -1,0 +1,38 @@
+[package]
+name = "little-mp3-box-firmware"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+embassy-rp = { version = "0.10", features = ["rp2040", "time-driver", "critical-section-impl", "unstable-pac"] }
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread"] }
+embassy-time = "0.5"
+embassy-sync = "0.8"
+embassy-futures = "0.1"
+cortex-m = { version = "0.7", features = ["inline-asm"] }
+cortex-m-rt = "0.7"
+ssd1306 = { version = "0.10", features = ["async"] }
+embedded-graphics = "0.8"
+smart-leds = "0.4"
+panic-halt = "1"
+heapless = "0.9"
+static_cell = "2"
+portable-atomic = { version = "1", features = ["critical-section"] }
+# SD card on SPI0: FAT over SPI mode.
+embedded-sdmmc = { version = "0.9", default-features = false }
+embedded-hal-bus = "0.3"
+embedded-hal-1 = { package = "embedded-hal", version = "1" }
+# Register access for the SD card's fast block transfers.
+rp2040-pac = "0.6"
+# The .pic, .wav and settings.txt formats, shared with the converter.
+mp3box-format = { path = "../format" }
+
+[features]
+# Plan B for headphones (PLAN.MD section 4): no plug sensing; the volume button cycles through
+# three speaker levels, then three headphone levels.
+volume-cycles-output = []
+
+[profile.release]
+debug = 2
+lto = true
+opt-level = "s"

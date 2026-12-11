@@ -1,0 +1,6 @@
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.thumbv6m-none-eabi]
+# Flash over USB with the board in BOOTSEL mode (hold BOOT, tap RESET).
+runner = "picotool load -u -v -x -t elf"
