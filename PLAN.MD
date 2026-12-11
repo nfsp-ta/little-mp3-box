@@ -96,17 +96,34 @@ sounds better.
 
 ### Speaker path
 
+From the TDA2822M datasheet (ST, Figure 2, bridge test circuit). Pin 1 OUT1, 2 Vs, 3 OUT2,
+4 GND, 5 IN2-, 6 IN2+, 7 IN1+, 8 IN1-.
+
 ```
-filter out ── trim pot (sets the hardware maximum) ── TDA2822M input
-TDA2822M, bridged ── 8 Ω speaker
+filter out ── 47 kΩ ──┬──> pin 7 (IN1+)
+                     trimmer, as a variable resistor (replaces the datasheet's 10 kΩ R1)
+                      │
+                     GND
+
+pin 6 (IN2+) ── GND
+pin 8 (IN1-) ── 10 µF (+ toward pin 8) ── pin 5 (IN2-)
+pin 5 (IN2-) ── 10 nF ── GND
+pin 1 (OUT1) ── speaker ── pin 3 (OUT2)
+pin 1 ── 4.7 Ω ── 100 nF ── GND        (Zobel)
+pin 3 ── 4.7 Ω ── 100 nF ── GND        (Zobel)
+pin 2 (Vs) ── 10 µF and 220 µF ── GND, close to the chip
+pin 4 ── GND
 ```
 
-- The trim pot is a divider into the amp's input. Set it once with the software volume at "loud",
-  at a child's listening distance, then don't touch it.
-- Wire the TDA2822M in its bridge configuration from the datasheet figure, including the output
-  Zobel networks and the input caps. Check the pin numbers against the datasheet at milestone 4,
-  not from memory.
-- 220 µF or more across the amp's supply, close to the chip.
+- The amp's gain is fixed at about 39 dB (x89) in bridge mode. Full output into 8 Ω at 6 V
+  (about 1.35 W) needs only about 37 mV rms at pin 7, while the filter gives up to about 1.1 V rms.
+  So the input divider must cut the signal by about 30 times at most.
+- The 47 kΩ and the trimmer form that divider. With a 2 kΩ trimmer, the maximum is about 1/25.
+  Scale the 47 kΩ to the trimmer value on hand so the trimmer at its top gives about 1/25.
+- Set the trimmer once with the software volume at "loud", at a child's listening distance, then
+  don't touch it. This is the hardware cap on loudness.
+- The datasheet lists 6 mA typical (9 mA max) quiescent current at 6 V, which is why the amp is
+  switched off while paused.
 
 ## 4. Headphones
 
@@ -261,6 +278,6 @@ Then the stretch goals: MP3 in Rust, and USB drive mode.
 
 - Speaker: not found yet. Plan for a small 8 Ω, and check its power rating against the TDA2822M at
   6 V bridged.
-- TDA2822M bridge wiring and component values: confirm from the datasheet at milestone 4.
+- Trimmer values on hand, to size the 47 kΩ divider resistor.
 - Battery voltage at which the Zero stops working with two diodes (milestone 7).
 - Whether the Zero's 5V pin backfeeds USB (milestone 7).
