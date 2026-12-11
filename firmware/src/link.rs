@@ -18,6 +18,12 @@ pub enum Request {
     Open(u16),
     /// Read frame `i` of the open song's picture into `FRAME`. Replies `Frame`.
     Frame(u16),
+    /// Play the open song from where it was paused (or its start). Replies `Ended` when it ends.
+    Play,
+    /// Pause, keeping the place in the song.
+    Pause,
+    /// Set the output level: `audio::UNITY` is full scale.
+    SetGain(u16),
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -44,6 +50,8 @@ pub enum Reply {
         /// It is in `FRAME`. If not, show the music-note icon.
         ok: bool,
     },
+    /// The song played to its end (or its file failed part way).
+    Ended { song: u16 },
     /// No card, or it stopped answering. The next button press scans again.
     CardProblem,
 }

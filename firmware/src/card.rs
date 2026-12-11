@@ -312,11 +312,6 @@ impl Card {
         Some(pic::playable_delay(u32::from_le_bytes(delay)))
     }
 
-    /// The open song's format, if it can be played.
-    pub fn song_info(&self) -> Option<wav::Info> {
-        self.open.wav.map(|(_, info)| info)
-    }
-
     /// Moves to `byte` bytes into the open song's sample data.
     pub fn seek_samples(&mut self, byte: u32) -> Result<(), Error> {
         if let Some((file, info)) = self.open.wav {

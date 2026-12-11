@@ -12,10 +12,8 @@ use crate::frame::Frame;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Icon {
-    Previous,
     Play,
     Pause,
-    Next,
     /// 0 quiet, 1 medium, 2 loud.
     Volume(u8),
     /// The same three steps, for headphones.
@@ -96,27 +94,6 @@ pub fn draw(frame: &mut Frame, icon: Icon, origin: Point, scale: i32) {
         Icon::Pause => {
             let _ = g.rect(7, 5, 7, 22).into_styled(g.fill()).draw(frame);
             g.rect(18, 5, 7, 22).into_styled(g.fill()).draw(frame)
-        }
-        Icon::Next => {
-            let _ = g
-                .triangle((2, 7), (2, 25), (14, 16))
-                .into_styled(g.fill())
-                .draw(frame);
-            let _ = g
-                .triangle((14, 7), (14, 25), (26, 16))
-                .into_styled(g.fill())
-                .draw(frame);
-            g.rect(26, 7, 4, 18).into_styled(g.fill()).draw(frame)
-        }
-        Icon::Previous => {
-            let _ = g.rect(2, 7, 4, 18).into_styled(g.fill()).draw(frame);
-            let _ = g
-                .triangle((18, 7), (18, 25), (6, 16))
-                .into_styled(g.fill())
-                .draw(frame);
-            g.triangle((30, 7), (30, 25), (18, 16))
-                .into_styled(g.fill())
-                .draw(frame)
         }
         Icon::Volume(level) => {
             speaker(&g, frame);

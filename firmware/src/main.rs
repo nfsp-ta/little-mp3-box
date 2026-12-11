@@ -1,16 +1,20 @@
 //! little-mp3-box firmware.
 //!
 //! - Core 0: the UI. Buttons and the display (`ui`).
-//! - Core 1: the SD card (`player`). Core 0 asks it for songs and pictures (`link`).
+//! - Core 1: the SD card and the audio (`player`, `audio`). Core 0 asks it for songs and
+//!   pictures (`link`).
 //!
 //! Milestone 1: the display and the 4 buttons, with built-in icons.
 //! Milestone 2: songs listed from the SD card, each shown by its picture.
+//! Milestone 4: songs play as PWM on GP28, with 3 volume steps.
+//! Milestone 5: animated pictures play while the song plays.
 //!
 //! Pins are listed in PLAN.MD, section 2.
 
 #![no_std]
 #![no_main]
 
+mod audio;
 mod buttons;
 mod card;
 mod display;
@@ -84,12 +88,15 @@ async fn main(spawner: Spawner) {
         Output::new(p.PIN_5, Level::High),
     ));
 
+    let (pwm_slice, pwm_pin, audio_dma) = (p.PWM_SLICE6, p.PIN_28, p.DMA_CH2);
     spawn_core1(
         p.CORE1,
         unsafe { &mut *addr_of_mut!(CORE1_STACK) },
         move || {
+            // Audio PWM on GP28 (slice 6 A), fed by DMA channel 2.
+            let audio = audio::Audio::new(pwm_slice, pwm_pin, audio_dma);
             let executor = CORE1_EXECUTOR.init(Executor::new());
-            executor.run(|spawner| spawner.spawn(player::player_task(card).unwrap()))
+            executor.run(|spawner| spawner.spawn(player::player_task(card, audio).unwrap()))
         },
     );
 
