@@ -1,7 +1,7 @@
 # Host-side crates. The firmware builds for the RP2040 target, so it stays its own Cargo project
 # and uses format/ by path.
 [workspace]
-members = ["format"]
+members = ["format", "converter"]
 exclude = ["firmware"]
 resolver = "3"
 
