@@ -34,30 +34,31 @@ Stretch goals, not in the MVP:
 
 ## 2. Pin map (RP2040-Zero)
 
-Display, SD card and buttons use the same pins as sloppy-sampler's PCB layout, so the same modules
-wire the same way. Everything is on the Zero's long edges. GP9-GP13 (short bottom edge) are not
-used.
+The pin map was reworked for the perfboard layout in [docs/hardware/perfboard.md](docs/hardware/perfboard.md),
+so every part sits next to its Zero pin. Everything is on the Zero's long edges. GP9-GP13 (short bottom
+edge) are not used. With USB-C at the top, the left edge reads 5V, GND, 3V3, GP29, GP28, GP27, GP26,
+GP15, GP14 and the right edge reads GP0 to GP8.
 
 | Pin | Use | Notes |
 | --- | --- | --- |
-| GP0 | UART0 TX to debug bridge | Same as sloppy-sampler, for logs while developing |
-| GP1 | UART0 RX from debug bridge | |
-| GP2 | Display SDA (I2C1) | |
-| GP3 | Display SCL (I2C1) | |
+| GP0 | OLED key K1: previous | Internal pull-up, pressed reads low |
+| GP1 | SD CS | |
+| GP2 | SD SCK (SPI0) | |
+| GP3 | SD MOSI (SPI0 TX) | |
 | GP4 | SD MISO (SPI0 RX) | |
-| GP5 | SD CS | |
-| GP6 | SD SCK (SPI0) | |
-| GP7 | SD MOSI (SPI0 TX) | |
-| GP8 | Button 1: previous | Internal pull-up, pressed reads low |
-| GP15 | Button 2: play/pause | |
-| GP26 | Button 3: next | |
-| GP14 | Button 4: volume | |
+| GP5, GP6 | unused | Pins left unsoldered, they sit next to the SD header |
+| GP7 | OLED key K2: play/pause | |
+| GP8 | OLED key K3: next | |
+| GP14 | Audio PWM out | PWM slice 7, channel A |
+| GP15 | Amp power enable | High turns the amp on |
 | GP16 | Onboard WS2812 LED | Error and status blinks while developing |
-| GP27 | Amp power enable | High turns the amp on |
-| GP28 | Audio PWM out | PWM slice 6, channel A |
-| GP29 | Headphone sense | Input, see section 4 |
+| GP26 | Display SDA (I2C1) | |
+| GP27 | Display SCL (I2C1) | |
+| GP28 | Headphone sense | Input, see section 4 |
+| GP29 | OLED key K4: volume | |
 
-If more pins are needed later, GP9-GP13 can be reached with soldered jumpers.
+There is no debug UART any more, since every long-edge pin is in use. Log over USB. The first draft of
+this map matched sloppy-sampler's PCB, which put the SD card on GP4-GP7 and the display on GP2/GP3.
 
 ## 3. Audio
 
@@ -70,7 +71,7 @@ If more pins are needed later, GP9-GP13 can be reached with soldered jumpers.
 
 ### PWM output
 
-- PWM on GP28. Carrier about 88.2 kHz (4 PWM periods per sample at 22.05 kHz), which at the default
+- PWM on GP14. Carrier about 88.2 kHz (4 PWM periods per sample at 22.05 kHz), which at the default
   125 MHz system clock gives a TOP of about 1417, roughly 10.5 bits.
 - DMA feeds the PWM compare value, paced by the PWM's wrap, from ping-pong buffers. This is the
   same approach as PortaSorta's PWM output.
@@ -81,7 +82,7 @@ If more pins are needed later, GP9-GP13 can be reached with soldered jumpers.
 PortaSorta's filter, built from parts on hand:
 
 ```
-GP28 ── 470 Ω ──┬── 1 kΩ ──┬── 10 µF ──> to the trim pot (speaker) and headphone resistor
+GP14 ── 470 Ω ──┬── 1 kΩ ──┬── 10 µF ──> to the trim pot (speaker) and headphone resistor
                47 nF       22 nF
                 │          │
                GND        GND
@@ -111,7 +112,7 @@ pin 5 (IN2-) ── 10 nF ── GND
 pin 1 (OUT1) ── speaker ── pin 3 (OUT2)
 pin 1 ── 4.7 Ω ── 100 nF ── GND        (Zobel)
 pin 3 ── 4.7 Ω ── 100 nF ── GND        (Zobel)
-pin 2 (Vs) ── 10 µF and 220 µF ── GND, close to the chip
+pin 2 (Vs) ── 10 µF and 220 µF (two 100 µF in parallel on hand) ── GND, close to the chip
 pin 4 ── GND
 ```
 
@@ -146,15 +147,19 @@ jack sleeve ── GND
 The jacks have only 3 contacts, so there is no switch to tell when a plug is in. Plan A senses it
 electrically:
 
-- GP29, with its internal pull-up, connects to the tip through about 10 kΩ.
-- No plug: the tip sits at 3.3 V, so GP29 reads high.
-- Earbuds in: the earbud (16-32 Ω) to the sleeve pulls the tip near GND, so GP29 reads low.
+- GP28, with its internal pull-up, connects to the tip through about 10 kΩ.
+- No plug: the tip sits at 3.3 V, so GP28 reads high.
+- Earbuds in: the earbud (16-32 Ω) to the sleeve pulls the tip near GND, so GP28 reads low.
 - The audio on the tip is tens of mV, far below the input threshold. The firmware also debounces
   the reading over a few hundred ms.
+- The headphone branch needs its own series DC-blocking capacitor (10 µF, after R_hp, on the tip
+  side): without it, the DC path from the tip through R_hp and the amp's input divider to ground
+  holds the tip near 1.5 V with no plug in, and the sense reading is ambiguous. With the cap the tip
+  floats to 3.3 V with no plug. With 220 Ω in series the cap's corner is about 63 Hz.
 - The DC through the earbuds is about 3.3 V / 50 kΩ, under 0.1 mA, which they won't notice.
 - Plugging in may give a small click as the DC-blocking cap settles. Check it at milestone 6.
 
-When headphones are in, the firmware turns the amp off (GP27) and switches to headphone volume.
+When headphones are in, the firmware turns the amp off (GP15) and switches to headphone volume.
 
 ### Plan B, if sensing is unreliable
 
@@ -166,12 +171,12 @@ icon, not text.
 
 ```
 4x AA ── power switch ──┬── 1N4148 ── 1N4148 ──> RP2040-Zero 5V pin
-                        └── SS8550 (PNP) ──> TDA2822M supply (+ 220 µF)
+                        └── SS8550 (PNP) ──> TDA2822M supply (+ 10 µF and about 200 µF)
 GND everywhere is common.
 ```
 
 - **Amp switch**: an SS8550 PNP (1.5 A) on the battery side of the amp, switched by a 2N3904 (or
-  BC547) NPN from GP27. GPIO high turns the amp on. All from the transistor kit. Base resistors are
+  BC547) NPN from GP15. GPIO high turns the amp on. All from the transistor kit. Base resistors are
   sized at milestone 6, once the amp's peak current is measured.
 - The amp is off while paused, as well as when headphones are in. That saves battery, since it
   draws current when idle.
@@ -276,6 +281,8 @@ Then the stretch goals: MP3 in Rust, and USB drive mode.
 
 ## 10. Open questions
 
+- Perfboard layout: see [docs/hardware/perfboard.md](docs/hardware/perfboard.md). Pending: confirm the SD
+  module's header order, the trimmer value, and the transistor pinouts on the real parts.
 - Speaker: not found yet. Plan for a small 8 Ω, and check its power rating against the TDA2822M at
   6 V bridged.
 - Trimmer values on hand, to size the 47 kΩ divider resistor.
