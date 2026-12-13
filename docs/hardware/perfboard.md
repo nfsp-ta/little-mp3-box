@@ -242,11 +242,11 @@ Wire pads (a wire from off the board soldered in a hole, with the hole bridged t
   edge for both the SS8550 and the 2N3904. Check the markings on your parts (a BC547 is the other way round).
 - **TDA2822M pin 6 (IN2+) goes to ground** and pin 4 to ground. Pin 2 (VS) is the middle pin on the right, enclosed by the
   speaker pads, so its supply leaves by a jumper.
-- **Supply decoupling:** the inventory has no 220 uF, so the amp supply uses 10 uF plus two 100 uF in parallel (210 uF).
+- **Supply decoupling:** the inventory has no 220 uF, so the amp supply uses 10 uF plus two 100 uF in parallel (210 uF). If a 220 uF turns up, use it in place of Cs2 and Cs3 (one part at col 8 or 14, rows 21 to 22, + on row 21).
 - **Trimmer:** read the marking (103 = 10k, 202 = 2k). The 47k at Rin was sized in PLAN.MD for a 2k trimmer at about 1/25.
   For a trimmer of value T, use Rin of about 24 x T. A 10k trimmer wants about 240k, and the nearest on hand is 220k.
   The layout does not change, only the part in 2,18 to 5,18.
-- **Not in the inventory:** a 4 x AA holder and a power switch. The switch must break battery + only.
+- **Power switch and 4 x AA holder:** Ash has both (just not listed in the inventory). The switch must break battery + only.
 - **Rb1 sits just under the Zero's lower edge** (row 10). Mount it flat against the board.
 - **Adjacent holes on different nets:** the pin and pad rows next to the Zero (columns 10, 11, 17, 18) and around the amp
   are the usual place for solder bridging by accident. The checker lists 49 such pairs, most of them unavoidable on a 2.54 mm grid. Keep
