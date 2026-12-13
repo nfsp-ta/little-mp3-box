@@ -281,8 +281,7 @@ Then the stretch goals: MP3 in Rust, and USB drive mode.
 
 ## 10. Open questions
 
-- Perfboard layout: see [docs/hardware/perfboard.md](docs/hardware/perfboard.md). Pending: confirm the SD
-  module's header order, the trimmer value, and the transistor pinouts on the real parts.
+- Perfboard layout: see [docs/hardware/perfboard.md](docs/hardware/perfboard.md). Pending: the trimmer value, and the transistor pinouts on the real parts.
 - Speaker: not found yet. Plan for a small 8 Ω, and check its power rating against the TDA2822M at
   6 V bridged.
 - Trimmer values on hand, to size the 47 kΩ divider resistor.

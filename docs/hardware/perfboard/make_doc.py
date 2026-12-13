@@ -16,7 +16,7 @@ notes = {
  "Cs3": "Electrolytic, + at the row 21 side", "Cc": "Ceramic 10 uF from the kit is fine (about 1.6 V DC)", "Chp": "Ceramic 10 uF from the kit is fine",
  "U2": "Pin 1 (notch end) at the bottom right: 9,19. Notch faces the bottom edge", "Q1": "Flat face toward the bottom edge: E, B, C left to right",
  "Q2": "Flat face toward the bottom edge: E, B, C left to right", "RV": "3296-style multi-turn, 3 pins in a row, middle pin = wiper. Pin 1 unused",
- "Rin": "47k is a placeholder: size it for the trimmer value (section 'Trimmer')", "SD": "Module's own 6-pin header; slot points off the right edge. ORDER IS AN ASSUMPTION, see below",
+ "Rin": "47k is a placeholder: size it for the trimmer value (section 'Trimmer')", "SD": "Module's own 6-pin header; slot points off the right edge. Order confirmed by Ash",
  "U1": "Soldered on its header pins, USB-C at the top. Do not solder pins GP5 and GP6 (17,6 and 17,7)",
  "Rz1": "Zobel resistor", "Rz2": "Zobel resistor", "Rs": "Headphone sense resistor", "Rhp": "Headphone level resistor (stands upright, leads in adjacent holes)",
  "Rpu": "Stands upright, leads in adjacent holes", "Rb1": "Base resistor for the PNP", "Rb2": "Base resistor for the NPN (from the amp-enable pin)",
@@ -139,10 +139,7 @@ w("""
 
 ## Things to know before soldering
 
-- **SD module header order is assumed**, top to bottom as CS, SCK, MOSI, MISO, VCC, GND with the slot pointing right.
-  That matches the module's silkscreen read left to right when the slot points away from you. If yours is the mirror
-  (GND, VCC, MISO, MOSI, SCK, CS), the four SPI bridges at col 17 to col 18 become crossover jumpers, so check first.
-  The module's pins should point down through the board, with the module lying above the board's right edge.
+- **SD module header order is confirmed:** top to bottom CS, SCK, MOSI, MISO, VCC, GND with the slot pointing right (silkscreen read left to right with the slot pointing away from you). The module's pins should point down through the board, with the module lying above the board's right edge.
 - **Headphone sense needs the 10 uF at Chp (5,5 to 3,5).** PLAN.MD's circuit has a DC path from the tip through the
   amp's input divider to ground, which would hold the tip near 1.5 V with no plug in. The series cap removes that, so the tip
   floats to 3.3 V with no plug and drops near 0 V with earbuds in. It costs nothing at 63 Hz with the 220 ohm.

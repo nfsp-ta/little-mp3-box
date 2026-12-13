@@ -88,7 +88,7 @@ OLED keys K1 to K4 are labelled on the module, assumed top to bottom as previous
 | Cs1 | 10uF | +: 11,21, -: 11,22 | Electrolytic, + at the row 21 side |
 | Cs2 | 100uF | +: 8,21, -: 8,22 | Electrolytic, + at the row 21 side |
 | Cs3 | 100uF | +: 14,21, -: 14,22 | Electrolytic, + at the row 21 side |
-| SD | microSD module header | CS: 18,2, SCK: 18,3, MOSI: 18,4, MISO: 18,5, VCC: 18,6, GND: 18,7 | Module's own 6-pin header; slot points off the right edge. ORDER IS AN ASSUMPTION, see below |
+| SD | microSD module header | CS: 18,2, SCK: 18,3, MOSI: 18,4, MISO: 18,5, VCC: 18,6, GND: 18,7 | Module's own 6-pin header; slot points off the right edge. Order confirmed by Ash |
 
 Wire pads (a wire from off the board soldered in a hole, with the hole bridged to the neighbouring part or pin):
 
@@ -234,10 +234,7 @@ Wire pads (a wire from off the board soldered in a hole, with the hole bridged t
 
 ## Things to know before soldering
 
-- **SD module header order is assumed**, top to bottom as CS, SCK, MOSI, MISO, VCC, GND with the slot pointing right.
-  That matches the module's silkscreen read left to right when the slot points away from you. If yours is the mirror
-  (GND, VCC, MISO, MOSI, SCK, CS), the four SPI bridges at col 17 to col 18 become crossover jumpers, so check first.
-  The module's pins should point down through the board, with the module lying above the board's right edge.
+- **SD module header order is confirmed:** top to bottom CS, SCK, MOSI, MISO, VCC, GND with the slot pointing right (silkscreen read left to right with the slot pointing away from you). The module's pins should point down through the board, with the module lying above the board's right edge.
 - **Headphone sense needs the 10 uF at Chp (5,5 to 3,5).** PLAN.MD's circuit has a DC path from the tip through the
   amp's input divider to ground, which would hold the tip near 1.5 V with no plug in. The series cap removes that, so the tip
   floats to 3.3 V with no plug and drops near 0 V with earbuds in. It costs nothing at 63 Hz with the 220 ohm.
