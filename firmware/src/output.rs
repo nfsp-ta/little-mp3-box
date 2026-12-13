@@ -1,8 +1,8 @@
-//! Where the sound goes: the speaker amp's power switch (GP27) and the headphone sense (GP29).
+//! Where the sound goes: the speaker amp's power switch (GP15) and the headphone sense (GP28).
 //! PLAN.MD sections 4 and 5.
 //!
 //! - The amp draws a few mA even when silent, so it is only on while playing to the speaker.
-//! - Headphones: GP29 has its pull-up and goes to the jack's tip through about 10 kΩ. With no plug
+//! - Headphones: GP28 has its pull-up and goes to the jack's tip through about 10 kΩ. With no plug
 //!   the tip floats up to 3.3 V; an earbud (16-32 Ω to the sleeve) pulls it near GND. The music
 //!   on the tip is tens of mV, far below the input threshold, and the reading has to hold for
 //!   300 ms before it counts.
@@ -44,7 +44,7 @@ pub async fn headphone_task(pin: Input<'static>) {
     }
 }
 
-/// The TDA2822M's power, through the SS8550 high-side switch driven by a 2N3904 from GP27.
+/// The TDA2822M's power, through the SS8550 high-side switch driven by a 2N3904 from GP15.
 /// High turns the amp on.
 pub struct Amp(Output<'static>);
 

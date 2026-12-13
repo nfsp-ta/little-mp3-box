@@ -1,4 +1,4 @@
-//! The song's samples out of GP28 as PWM (slice 6, channel A), into the RC filter (PLAN.MD
+//! The song's samples out of GP14 as PWM (slice 7, channel A), into the RC filter (PLAN.MD
 //! section 3). Runs on core 1.
 //!
 //! - The PWM carrier is about 88.2 kHz (TOP 1416 at the 125 MHz system clock, about 10.5 bits),
@@ -14,7 +14,7 @@
 
 use embassy_rp::pac;
 use embassy_rp::pac::dma::vals::{DataSize, TreqSel};
-use embassy_rp::peripherals::{DMA_CH2, PIN_28, PWM_SLICE6};
+use embassy_rp::peripherals::{DMA_CH2, PIN_14, PWM_SLICE7};
 use embassy_rp::pwm::{self, Pwm};
 use embassy_rp::{Peri, clocks};
 use embassy_time::{Duration, block_for};
@@ -25,7 +25,8 @@ pub const PWM_TOP: u16 = 1416;
 const PERIOD: u32 = PWM_TOP as u32 + 1;
 /// The compare value for silence.
 const MID: u16 = (PERIOD / 2) as u16;
-const PWM_SLICE: usize = 6;
+const PWM_SLICE: usize = 7;
+const PWM_PIN: usize = 14;
 const DMA_CH: usize = 2;
 
 pub const RING_LEN: usize = 8192;
@@ -71,8 +72,8 @@ impl Audio {
     /// Starts the PWM at 0 and ramps it slowly up to the middle level, so the filter's DC-blocking
     /// capacitor charges without a thump (the amp is still off).
     pub fn new(
-        slice: Peri<'static, PWM_SLICE6>,
-        pin: Peri<'static, PIN_28>,
+        slice: Peri<'static, PWM_SLICE7>,
+        pin: Peri<'static, PIN_14>,
         dma: Peri<'static, DMA_CH2>,
     ) -> Audio {
         let mut config = pwm::Config::default();
@@ -81,7 +82,7 @@ impl Audio {
         let pwm = Pwm::new_output_a(slice, pin, config);
         // The filter's first stage is 470 Ω: full drive keeps the edges sharp.
         pac::PADS_BANK0
-            .gpio(28)
+            .gpio(PWM_PIN)
             .modify(|w| w.set_drive(pac::pads::vals::Drive::_12M_A));
         let mut audio = Audio {
             _pwm: pwm,
@@ -131,7 +132,7 @@ impl Audio {
         ctrl.set_chain_to(DMA_CH as u8);
         ctrl.set_irq_quiet(true);
         ch.read_addr().write_value(ring_address());
-        // A halfword written to the compare register lands in both halves; channel B (GP29) is
+        // A halfword written to the compare register lands in both halves; channel B (GP15) is
         // not a PWM pin here, so only A matters.
         ch.write_addr()
             .write_value(pac::PWM.ch(PWM_SLICE).cc().as_ptr() as u32);

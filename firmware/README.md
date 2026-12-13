@@ -1,6 +1,9 @@
 # little-mp3-box firmware
 
-Embassy application for the RP2040-Zero. Pins are in [PLAN.MD](../PLAN.MD), section 2.
+Embassy application for the RP2040-Zero. Pins follow the perfboard pin map in
+[PLAN.MD](../PLAN.MD), section 2: SD on SPI0 (CS GP1, SCK GP2, MOSI GP3, MISO GP4), display on
+I2C1 (SDA GP26, SCL GP27), keys K1 to K4 on GP0, GP7, GP8 and GP29, audio PWM on GP14, amp enable
+on GP15, headphone sense on GP28, LED on GP16.
 
 This is its own Cargo project (not part of the workspace) because it builds for the RP2040's
 `thumbv6m-none-eabi` target; `.cargo/config.toml` sets that target for everything in this folder.
@@ -26,7 +29,9 @@ Don't connect USB while the batteries are in until backfeed has been checked (PL
 
 ## Logs
 
-Plain text over UART0 at 115200 baud: GP0 (TX) to the debug bridge, and GND to GND. Button
+Plain text over USB: the board shows up as a USB serial port (`/dev/ttyACM0` on Linux, a COM
+port on Windows), so open it with any terminal program, for example `picocom /dev/ttyACM0`. There
+is no debug UART, since the perfboard pin map uses every long-edge pin. Button
 presses, card scans, songs that can't be played, the amp and headphones switching, settings saves,
 and any audio underrun ("ran dry") are logged.
 
@@ -38,7 +43,7 @@ and any audio underrun ("ran dry") are logged.
   SD card. It carries out core 0's requests in order (`link.rs`) and keeps the audio ring topped
   up in between, every 10 ms while playing.
 - **Audio**: one DMA channel copies compare values from an 8192-sample ring (370 ms at 22 kHz)
-  into the PWM on GP28, paced by the DMA timer at the song's rate. The carrier is 88.2 kHz (TOP
+  into the PWM on GP14 (slice 7), paced by the DMA timer at the song's rate. The carrier is 88.2 kHz (TOP
   1416, about 10.5 bits). WAVs can be mono or stereo (mixed to mono), 16-bit, 8-48 kHz.
 - **Pictures**: core 0 asks for one frame at a time; core 1 reads 1 KB and hands it over in a
   shared buffer. Animations play only while the song plays.

@@ -9,6 +9,8 @@ embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executo
 embassy-time = "0.5"
 embassy-sync = "0.8"
 embassy-futures = "0.1"
+# USB serial for the debug log.
+embassy-usb = "0.6"
 cortex-m = { version = "0.7", features = ["inline-asm"] }
 cortex-m-rt = "0.7"
 ssd1306 = { version = "0.10", features = ["async"] }

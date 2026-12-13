@@ -1,4 +1,4 @@
-//! The SSD1315 OLED, 128x64, on I2C1 (SDA GP2, SCL GP3). It speaks the SSD1306 command set. The
+//! The SSD1315 OLED, 128x64, on I2C1 (SDA GP26, SCL GP27). It speaks the SSD1306 command set. The
 //! whole screen is sent as one frame each time: 1 KB, about 25 ms at 400 kHz.
 
 use embassy_rp::i2c::{Async, I2c};
