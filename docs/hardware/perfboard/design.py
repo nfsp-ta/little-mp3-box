@@ -65,7 +65,7 @@ b.bridge((3, 10), (3, 11), why="B node"); b.bridge((3, 10), (2, 10), why="B to C
 N("B", "R2.b", "Cb.a", "Cc.a")
 b.bare((2, 8), (2, 6), why="AUD up col 2")
 b.bare((1, 8), (1, 18), why="AUD bus col 1"); b.bridge((2, 8), (1, 8), why="AUD")
-P("Rin", "res", "47k", {"a": (2, 18), "b": (5, 18)}); b.bridge((1, 18), (2, 18), why="AUD to Rin")
+P("Rin", "res", "220k", {"a": (2, 18), "b": (5, 18)}); b.bridge((1, 18), (2, 18), why="AUD to Rin")
 N("AUD", "Cc.b", "Rhp.b", "Rin.a")
 
 # ------------------------------------------------------------------ amp, rotated (inputs left)

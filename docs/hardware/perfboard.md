@@ -71,7 +71,7 @@ OLED keys K1 to K4 are labelled on the module, assumed top to bottom as previous
 | Ca | 47nF | a: 7,11, b: 7,13 |  |
 | Cb | 22nF | a: 3,11, b: 3,13 |  |
 | Cc | 10uF | a: 2,10, b: 2,8 | Ceramic 10 uF from the kit is fine (about 1.6 V DC) |
-| Rin | 47k | a: 2,18, b: 5,18 | 47k is a placeholder: size it for the trimmer value (section 'Trimmer') |
+| Rin | 220k | a: 2,18, b: 5,18 | 220k for Ash's 10k trimmer (top of the trimmer gives about 1/23) |
 | RV | trimmer | 1: 3,20, W: 4,20, 3: 5,20 | 3296-style multi-turn, 3 pins in a row, middle pin = wiper. Pin 1 unused |
 | U2 | TDA2822M | 5: 6,16, 6: 6,17, 7: 6,18, 8: 6,19, 4: 9,16, 3: 9,17, 2: 9,18, 1: 9,19 | Pin 1 (notch end) at the bottom right: 9,19. Notch faces the bottom edge |
 | Cg | 10nF | a: 6,15, b: 6,13 |  |
@@ -243,9 +243,7 @@ Wire pads (a wire from off the board soldered in a hole, with the hole bridged t
 - **TDA2822M pin 6 (IN2+) goes to ground** and pin 4 to ground. Pin 2 (VS) is the middle pin on the right, enclosed by the
   speaker pads, so its supply leaves by a jumper.
 - **Supply decoupling:** the inventory has no 220 uF, so the amp supply uses 10 uF plus two 100 uF in parallel (210 uF). If a 220 uF turns up, use it in place of Cs2 and Cs3 (one part at col 8 or 14, rows 21 to 22, + on row 21).
-- **Trimmer:** read the marking (103 = 10k, 202 = 2k). The 47k at Rin was sized in PLAN.MD for a 2k trimmer at about 1/25.
-  For a trimmer of value T, use Rin of about 24 x T. A 10k trimmer wants about 240k, and the nearest on hand is 220k.
-  The layout does not change, only the part in 2,18 to 5,18.
+- **Trimmer:** Ash's is 10k, so Rin is 220k (on hand) instead of PLAN.MD's 47k, which was sized for a 2k trimmer. With the trimmer at its top the divider is about 1/23 against the 1/25 target. For another trimmer value T, use Rin of about 24 x T.
 - **Power switch and 4 x AA holder:** Ash has both (just not listed in the inventory). The switch must break battery + only.
 - **Rb1 sits just under the Zero's lower edge** (row 10). Mount it flat against the board.
 - **Adjacent holes on different nets:** the pin and pad rows next to the Zero (columns 10, 11, 17, 18) and around the amp

@@ -16,7 +16,7 @@ notes = {
  "Cs3": "Electrolytic, + at the row 21 side", "Cc": "Ceramic 10 uF from the kit is fine (about 1.6 V DC)", "Chp": "Ceramic 10 uF from the kit is fine",
  "U2": "Pin 1 (notch end) at the bottom right: 9,19. Notch faces the bottom edge", "Q1": "Flat face toward the bottom edge: E, B, C left to right",
  "Q2": "Flat face toward the bottom edge: E, B, C left to right", "RV": "3296-style multi-turn, 3 pins in a row, middle pin = wiper. Pin 1 unused",
- "Rin": "47k is a placeholder: size it for the trimmer value (section 'Trimmer')", "SD": "Module's own 6-pin header; slot points off the right edge. Order confirmed by Ash",
+ "Rin": "220k for Ash's 10k trimmer (top of the trimmer gives about 1/23)", "SD": "Module's own 6-pin header; slot points off the right edge. Order confirmed by Ash",
  "U1": "Soldered on its header pins, USB-C at the top. Do not solder pins GP5 and GP6 (17,6 and 17,7)",
  "Rz1": "Zobel resistor", "Rz2": "Zobel resistor", "Rs": "Headphone sense resistor", "Rhp": "Headphone level resistor (stands upright, leads in adjacent holes)",
  "Rpu": "Stands upright, leads in adjacent holes", "Rb1": "Base resistor for the PNP", "Rb2": "Base resistor for the NPN (from the amp-enable pin)",
@@ -148,9 +148,7 @@ w("""
 - **TDA2822M pin 6 (IN2+) goes to ground** and pin 4 to ground. Pin 2 (VS) is the middle pin on the right, enclosed by the
   speaker pads, so its supply leaves by a jumper.
 - **Supply decoupling:** the inventory has no 220 uF, so the amp supply uses 10 uF plus two 100 uF in parallel (210 uF). If a 220 uF turns up, use it in place of Cs2 and Cs3 (one part at col 8 or 14, rows 21 to 22, + on row 21).
-- **Trimmer:** read the marking (103 = 10k, 202 = 2k). The 47k at Rin was sized in PLAN.MD for a 2k trimmer at about 1/25.
-  For a trimmer of value T, use Rin of about 24 x T. A 10k trimmer wants about 240k, and the nearest on hand is 220k.
-  The layout does not change, only the part in 2,18 to 5,18.
+- **Trimmer:** Ash's is 10k, so Rin is 220k (on hand) instead of PLAN.MD's 47k, which was sized for a 2k trimmer. With the trimmer at its top the divider is about 1/23 against the 1/25 target. For another trimmer value T, use Rin of about 24 x T.
 - **Power switch and 4 x AA holder:** Ash has both (just not listed in the inventory). The switch must break battery + only.
 - **Rb1 sits just under the Zero's lower edge** (row 10). Mount it flat against the board.
 - **Adjacent holes on different nets:** the pin and pad rows next to the Zero (columns 10, 11, 17, 18) and around the amp

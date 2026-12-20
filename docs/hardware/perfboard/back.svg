@@ -478,8 +478,8 @@
 <line x1="312" y1="24" x2="288" y2="24" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="216" y1="24" x2="192" y2="24" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="216" y1="48" x2="192" y2="48" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
-<path d="M216 48 Q226.0 170.0 216 312" fill="none" stroke="#e63946" stroke-width="2.5" stroke-dasharray="1 0"/>
-<text x="228.0" y="172.0" font-size="8" fill="#e63946">GND tie</text>
+<path d="M216 48 Q226.0 170.0 216 312" fill="none" stroke="#f15bb5" stroke-width="2.5" stroke-dasharray="1 0"/>
+<text x="228.0" y="172.0" font-size="8" fill="#f15bb5">GND tie</text>
 <line x1="216" y1="72" x2="192" y2="72" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="240" y1="72" x2="216" y2="72" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="216" y1="96" x2="192" y2="96" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
@@ -504,8 +504,8 @@
 <line x1="312" y1="360" x2="288" y2="360" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="288" y1="360" x2="264" y2="360" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="312" y1="456" x2="312" y2="480" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
-<path d="M312 480 Q298.0 398.0 264 336" fill="none" stroke="#9b5de5" stroke-width="2.5" stroke-dasharray="1 0"/>
-<text x="300.0" y="400.0" font-size="8" fill="#9b5de5">N8 to Cf+</text>
+<path d="M312 480 Q298.0 398.0 264 336" fill="none" stroke="#ff9f1c" stroke-width="2.5" stroke-dasharray="1 0"/>
+<text x="300.0" y="400.0" font-size="8" fill="#ff9f1c">N8 to Cf+</text>
 <line x1="312" y1="408" x2="336" y2="408" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="336" y1="408" x2="360" y2="408" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="312" y1="432" x2="336" y2="432" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
@@ -524,15 +524,15 @@
 <line x1="48" y1="240" x2="48" y2="264" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="48" y1="264" x2="48" y2="288" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="72" y1="264" x2="72" y2="288" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
-<path d="M216 192 Q190.0 218.0 144 264" fill="none" stroke="#e63946" stroke-width="2.5" stroke-dasharray="1 0"/>
-<text x="192.0" y="220.0" font-size="8" fill="#e63946">AMP_EN</text>
+<path d="M216 192 Q190.0 218.0 144 264" fill="none" stroke="#9b5de5" stroke-width="2.5" stroke-dasharray="1 0"/>
+<text x="192.0" y="220.0" font-size="8" fill="#9b5de5">AMP_EN</text>
 <line x1="144" y1="288" x2="144" y2="312" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="240" y1="432" x2="216" y2="432" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="216" y1="432" x2="192" y2="432" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
-<path d="M192 432 Q226.0 458.0 240 504" fill="none" stroke="#4cc9f0" stroke-width="2.5" stroke-dasharray="1 0"/>
-<text x="228.0" y="460.0" font-size="8" fill="#4cc9f0">VS to AMPV row</text>
-<path d="M144 312 Q166.0 398.0 168 504" fill="none" stroke="#e63946" stroke-width="2.5" stroke-dasharray="1 0"/>
-<text x="168.0" y="400.0" font-size="8" fill="#e63946">Q1 collector to AMPV row</text>
+<path d="M192 432 Q226.0 458.0 240 504" fill="none" stroke="#e63946" stroke-width="2.5" stroke-dasharray="1 0"/>
+<text x="228.0" y="460.0" font-size="8" fill="#e63946">VS to AMPV row</text>
+<path d="M144 312 Q166.0 398.0 168 504" fill="none" stroke="#4cc9f0" stroke-width="2.5" stroke-dasharray="1 0"/>
+<text x="168.0" y="400.0" font-size="8" fill="#4cc9f0">Q1 collector to AMPV row</text>
 <line x1="264" y1="504" x2="120" y2="504" stroke="#f4a261" stroke-width="3.5" stroke-linecap="round"/>
 <line x1="264" y1="528" x2="264" y2="552" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="192" y1="528" x2="192" y2="552" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
@@ -542,10 +542,10 @@
 <line x1="48" y1="72" x2="24" y2="72" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="48" y1="96" x2="24" y2="96" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="48" y1="120" x2="24" y2="120" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
-<path d="M240 72 Q142.0 98.0 24 144" fill="none" stroke="#ff9f1c" stroke-width="2.5" stroke-dasharray="1 0"/>
-<text x="144.0" y="100.0" font-size="8" fill="#ff9f1c">3V3 to SD VCC</text>
-<path d="M24 168 Q34.0 242.0 24 336" fill="none" stroke="#4cc9f0" stroke-width="2.5" stroke-dasharray="1 0"/>
-<text x="36.0" y="244.0" font-size="8" fill="#4cc9f0">SD GND</text>
+<path d="M240 72 Q142.0 98.0 24 144" fill="none" stroke="#f15bb5" stroke-width="2.5" stroke-dasharray="1 0"/>
+<text x="144.0" y="100.0" font-size="8" fill="#f15bb5">3V3 to SD VCC</text>
+<path d="M24 168 Q34.0 242.0 24 336" fill="none" stroke="#9b5de5" stroke-width="2.5" stroke-dasharray="1 0"/>
+<text x="36.0" y="244.0" font-size="8" fill="#9b5de5">SD GND</text>
 <line x1="48" y1="192" x2="24" y2="192" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="48" y1="216" x2="24" y2="216" stroke="#e5e5e5" stroke-width="7" stroke-linecap="round"/>
 <line x1="408" y1="312" x2="216" y2="312" stroke="#f4a261" stroke-width="3.5" stroke-linecap="round"/>
