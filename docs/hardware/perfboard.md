@@ -14,9 +14,12 @@ Vector versions: [top.svg](perfboard/top.svg), [back.svg](perfboard/back.svg).
 
 - **Board:** Chanzon 5 x 7 cm, pad-per-hole, plated through holes, 18 x 24 holes. (The 4 x 6 is too tight, the 7 x 9
   is bigger than the enclosure needs.)
-- **Coordinates:** `col,row`. Columns 1 to 18 run left to right, rows 1 to 24 run top to bottom, as the board lies
-  with the Zero's USB-C port at the top. The back view is the same grid mirrored left to right, as you see it
-  when you flip the board over to solder.
+- **Hole names match the numbers printed on Ash's board:** a letter for the row (A to X, 24 rows) and a two-digit
+  number for the column (01 to 18). `E10` is row E, column 10. Hold the board with the 18-hole side across the top,
+  A at the top, 01 at the left, and the Zero's USB-C port at the top. If your printed letters or numbers run the
+  other way round, rotate or flip the board until A is at the top and 01 at the left before you start, and tell me
+  if that needs a mirror, since the back view is a mirror image. The back view is the same grid flipped left to
+  right, as you see it when you turn the board over to solder.
 - **Parts on top, soldered on the back.** Three kinds of back-side connection:
   - **Bridge:** a blob of solder across holes that touch (rows or columns, never diagonal).
   - **Bare wire:** tinned 22 AWG laid straight along a row or column, soldered only at the listed holes.
@@ -61,135 +64,135 @@ OLED keys K1 to K4 are labelled on the module, assumed top to bottom as previous
 
 | Ref | Part | Holes | Notes |
 | --- | --- | --- | --- |
-| U1 | RP2040-Zero | left pins at col 11, rows 1 to 9. Right pins at col 17, rows 1 to 9 | Soldered on its header pins, USB-C at the top. Do not solder pins GP1 and GP5 (17,2 and 17,6) |
-| D1 | 1N4148 | A: 3,1, K: 6,1 | Stripe (cathode K) toward the Zero |
-| D2 | 1N4148 | A: 7,1, K: 10,1 | Stripe (cathode K) toward the Zero |
-| Rs | 10k | a: 10,5, b: 6,5 | Headphone sense resistor |
-| Chp | 10uF | a: 5,5, b: 3,5 | DC block in the headphone branch, see PLAN section 4 |
-| Rhp | 220 | a: 3,6, b: 2,6 | Headphone level resistor (stands upright, leads in adjacent holes) |
-| R1 | 470 | a: 10,9, b: 7,9 |  |
-| R2 | 1k | a: 6,10, b: 3,10 |  |
-| Ca | 47nF | a: 7,11, b: 7,13 |  |
-| Cb | 22nF | a: 3,11, b: 3,13 |  |
-| Cc | 10uF | a: 2,10, b: 2,8 | Ceramic 10 uF from the kit is fine (about 1.6 V DC) |
-| Rin | 220k | a: 2,18, b: 5,18 | 220k for Ash's 10k trimmer (top of the trimmer gives about 1/23) |
-| RV | trimmer | 1: 3,20, W: 4,20, 3: 5,20 | 3296-style multi-turn, 3 pins in a row, middle pin = wiper. Pin 1 unused |
-| U2 | TDA2822M | 5: 6,16, 6: 6,17, 7: 6,18, 8: 6,19, 4: 9,16, 3: 9,17, 2: 9,18, 1: 9,19 | Pin 1 (notch end) at the bottom right: 9,19. Notch faces the bottom edge |
-| Cg | 10nF | a: 6,15, b: 6,13 |  |
-| Cf | 10uF | -: 8,15, +: 8,14 | Electrolytic, + at 8,14 (toward pin 8's side) |
-| Rz1 | 4.7 | a: 11,19, b: 14,19 | Zobel resistor |
-| Cz1 | 100nF | a: 15,19, b: 17,19 |  |
-| Rz2 | 4.7 | a: 11,17, b: 14,17 | Zobel resistor |
-| Cz2 | 100nF | a: 15,17, b: 17,17 |  |
-| Q1 | SS8550 PNP | E: 11,12, B: 12,12, C: 13,12 | Flat face toward the bottom edge: E, B, C left to right |
-| Q2 | 2N3904 NPN | E: 15,12, B: 16,12, C: 17,12 | Flat face toward the bottom edge: E, B, C left to right |
-| Rpu | 10k | a: 11,11, b: 12,11 | Stands upright, leads in adjacent holes |
-| Rb1 | 1k | a: 12,10, b: 17,10 | Base resistor for the PNP |
-| Rb2 | 4.7k | a: 13,11, b: 16,11 | Base resistor for the NPN (from the amp-enable pin) |
-| Cs1 | 10uF | +: 11,21, -: 11,22 | Electrolytic, + at the row 21 side |
-| Cs2 | 100uF | +: 8,21, -: 8,22 | Electrolytic, + at the row 21 side |
-| Cs3 | 100uF | +: 14,21, -: 14,22 | Electrolytic, + at the row 21 side |
-| SD | microSD module header (flipped) | GND: 18,1, MISO: 18,2, SCK: 18,3, MOSI: 18,4, CS: 18,5, VCC: 18,6 | Module's own 6-pin header; slot points off the right edge. Module's own order is 3V3, CS, MOSI, SCK, MISO, GND; header fitted so it reads GND, MISO, SCK, MOSI, CS, 3V3 top to bottom |
+| U1 | RP2040-Zero | left pins in column 11, rows A to I. Right pins in column 17, rows A to I | Soldered on its header pins, USB-C at the top. Do not solder pins GP1 and GP5 (B17 and F17) |
+| D1 | 1N4148 | A: A03, K: A06 | Stripe (cathode K) toward the Zero |
+| D2 | 1N4148 | A: A07, K: A10 | Stripe (cathode K) toward the Zero |
+| Rs | 10k | a: E10, b: E06 | Headphone sense resistor |
+| Chp | 10uF | a: E05, b: E03 | DC block in the headphone branch, see PLAN section 4 |
+| Rhp | 220 | a: F03, b: F02 | Headphone level resistor (stands upright, leads in adjacent holes) |
+| R1 | 470 | a: I10, b: I07 |  |
+| R2 | 1k | a: J06, b: J03 |  |
+| Ca | 47nF | a: K07, b: M07 |  |
+| Cb | 22nF | a: K03, b: M03 |  |
+| Cc | 10uF | a: J02, b: H02 | Ceramic 10 uF from the kit is fine (about 1.6 V DC) |
+| Rin | 220k | a: R02, b: R05 | 220k for Ash's 10k trimmer (top of the trimmer gives about 1/23) |
+| RV | trimmer | 1: T03, W: T04, 3: T05 | 3296-style multi-turn, 3 pins in a row, middle pin = wiper. Pin 1 unused |
+| U2 | TDA2822M | 5: P06, 6: Q06, 7: R06, 8: S06, 4: P09, 3: Q09, 2: R09, 1: S09 | Pin 1 (notch end) at the bottom right: S09. Notch faces the bottom edge |
+| Cg | 10nF | a: O06, b: M06 |  |
+| Cf | 10uF | -: O08, +: N08 | Electrolytic, + at N08 (toward pin 8's side) |
+| Rz1 | 4.7 | a: S11, b: S14 | Zobel resistor |
+| Cz1 | 100nF | a: S15, b: S17 |  |
+| Rz2 | 4.7 | a: Q11, b: Q14 | Zobel resistor |
+| Cz2 | 100nF | a: Q15, b: Q17 |  |
+| Q1 | SS8550 PNP | E: L11, B: L12, C: L13 | Flat face toward the bottom edge: E, B, C left to right |
+| Q2 | 2N3904 NPN | E: L15, B: L16, C: L17 | Flat face toward the bottom edge: E, B, C left to right |
+| Rpu | 10k | a: K11, b: K12 | Stands upright, leads in adjacent holes |
+| Rb1 | 1k | a: J12, b: J17 | Base resistor for the PNP |
+| Rb2 | 4.7k | a: K13, b: K16 | Base resistor for the NPN (from the amp-enable pin) |
+| Cs1 | 10uF | +: U11, -: V11 | Electrolytic, + at the row U side |
+| Cs2 | 100uF | +: U08, -: V08 | Electrolytic, + at the row U side |
+| Cs3 | 100uF | +: U14, -: V14 | Electrolytic, + at the row U side |
+| SD | microSD module header (flipped) | GND: A18, MISO: B18, SCK: C18, MOSI: D18, CS: E18, VCC: F18 | Module's own 6-pin header; slot points off the right edge. Module's own order is 3V3, CS, MOSI, SCK, MISO, GND; header fitted so it reads GND, MISO, SCK, MOSI, CS, 3V3 top to bottom |
 
 Wire pads (a wire from off the board soldered in a hole, with the hole bridged to the neighbouring part or pin):
 
 | Pad | Hole | Goes to |
 | --- | --- | --- |
-| VB+ wire 1 | 2,1 | power switch output (battery +) for the Zero |
-| GND tie | 10,2 | GND tie jumper end (see jumpers) |
-| OLED 3V3 wire | 10,3 | OLED VCC |
-| jumper to SD VCC | 9,3 | SD VCC jumper end |
-| OLED K4 (volume) | 10,4 | OLED K4 |
-| jack tip+ring | 6,4 | headphone jack tip and ring, wired together at the jack |
-| OLED SCL | 10,6 | OLED SCL |
-| OLED SDA | 10,7 | OLED SDA |
-| amp enable jumper | 10,8 | amp enable jumper end |
-| speaker - | 10,17 | speaker - |
-| speaker + | 10,19 | speaker + |
-| VB+ wire 2 | 10,11 | same switch output, second wire, for the amp switch |
-| OLED K1 (previous) | 18,7 | OLED K1 |
-| OLED K2 (play/pause) | 18,8 | OLED K2 |
-| OLED K3 (next) | 18,9 | OLED K3 |
-| jack sleeve | 2,13 | headphone jack sleeve |
-| OLED GND | 5,13 | OLED GND |
-| battery - | 6,23 | battery - (and the other side of the power switch is not here: the switch is only in the + line) |
+| VB+ wire 1 | A02 | power switch output (battery +) for the Zero |
+| GND tie | B10 | GND tie jumper end (see jumpers) |
+| OLED 3V3 wire | C10 | OLED VCC |
+| jumper to SD VCC | C09 | SD VCC jumper end |
+| OLED K4 (volume) | D10 | OLED K4 |
+| jack tip+ring | D06 | headphone jack tip and ring, wired together at the jack |
+| OLED SCL | F10 | OLED SCL |
+| OLED SDA | G10 | OLED SDA |
+| amp enable jumper | H10 | amp enable jumper end |
+| speaker - | Q10 | speaker - |
+| speaker + | S10 | speaker + |
+| VB+ wire 2 | K10 | same switch output, second wire, for the amp switch |
+| OLED K1 (previous) | G18 | OLED K1 |
+| OLED K2 (play/pause) | H18 | OLED K2 |
+| OLED K3 (next) | I18 | OLED K3 |
+| jack sleeve | M02 | headphone jack sleeve |
+| OLED GND | M05 | OLED GND |
+| battery - | W06 | battery - (and the other side of the power switch is not here: the switch is only in the + line) |
 
 ## Back-side connections
 
 ### Solder bridges (holes that touch)
 
-- 2,1 - 3,1: VB pad
-- 6,1 - 7,1: D1 to D2
-- 10,1 - 11,1: D2 to 5V
-- 10,2 - 11,2: GND pad
-- 10,3 - 11,3: 3V3 pad
-- 9,3 - 10,3: 3V3 pad 2
-- 10,4 - 11,4: K4
-- 10,5 - 11,5: HPS
-- 6,4 - 6,5: tip pad
-- 5,5 - 6,5: tip to Chp
-- 3,5 - 3,6: Chp to Rhp
-- 10,6 - 11,6: SCL
-- 10,7 - 11,7: SDA
-- 10,8 - 11,8: AMPEN pad
-- 10,9 - 11,9: PWM
-- 7,9 - 7,10 - 7,11: A node
-- 7,10 - 6,10: A to R2
-- 3,10 - 3,11: B node
-- 3,10 - 2,10: B to Cc
-- 2,8 - 1,8: AUD
-- 1,18 - 2,18: AUD to Rin
-- 6,15 - 6,16: N5
-- 6,15 - 7,15 - 8,15: N5 to Cf
-- 6,19 - 6,20: N8
-- 6,17 - 5,17 - 4,17: pin6 GND
-- 6,18 - 5,18: P7
-- 5,18 - 5,19 - 5,20: P7 to trimmer
-- 9,17 - 10,17 - 11,17: OUT2
-- 14,17 - 15,17: Z2
-- 9,19 - 10,19 - 11,19: OUT1
-- 14,19 - 15,19: Z1
-- 10,11 - 11,11 - 11,12: VB at Q1
-- 12,11 - 12,12: QB
-- 12,10 - 12,11: Rb1 to QB
-- 17,10 - 17,11 - 17,12: QC
-- 16,11 - 16,12: QBB
-- 13,12 - 13,13: AMPV at Q1
-- 9,18 - 10,18 - 11,18: VS
-- 8,22 - 8,23: cap - to spine
-- 11,22 - 11,23: cap - to spine
-- 14,22 - 14,23: cap - to spine
-- 17,7 - 18,7: K1
-- 17,3 - 18,3: SD SCK
-- 17,4 - 18,4: SD MOSI
-- 17,5 - 18,5: SD CS
-- 17,8 - 18,8: K2
-- 17,9 - 18,9: K3
-- 15,12 - 15,13 - 15,14: Q2 emitter
-- 17,14 - 18,14: SD GND lands
+- A02 - A03: VB pad
+- A06 - A07: D1 to D2
+- A10 - A11: D2 to 5V
+- B10 - B11: GND pad
+- C10 - C11: 3V3 pad
+- C09 - C10: 3V3 pad 2
+- D10 - D11: K4
+- E10 - E11: HPS
+- D06 - E06: tip pad
+- E05 - E06: tip to Chp
+- E03 - F03: Chp to Rhp
+- F10 - F11: SCL
+- G10 - G11: SDA
+- H10 - H11: AMPEN pad
+- I10 - I11: PWM
+- I07 - J07 - K07: A node
+- J07 - J06: A to R2
+- J03 - K03: B node
+- J03 - J02: B to Cc
+- H02 - H01: AUD
+- R01 - R02: AUD to Rin
+- O06 - P06: N5
+- O06 - O07 - O08: N5 to Cf
+- S06 - T06: N8
+- Q06 - Q05 - Q04: pin6 GND
+- R06 - R05: P7
+- R05 - S05 - T05: P7 to trimmer
+- Q09 - Q10 - Q11: OUT2
+- Q14 - Q15: Z2
+- S09 - S10 - S11: OUT1
+- S14 - S15: Z1
+- K10 - K11 - L11: VB at Q1
+- K12 - L12: QB
+- J12 - K12: Rb1 to QB
+- J17 - K17 - L17: QC
+- K16 - L16: QBB
+- L13 - M13: AMPV at Q1
+- R09 - R10 - R11: VS
+- V08 - W08: cap - to spine
+- V11 - W11: cap - to spine
+- V14 - W14: cap - to spine
+- G17 - G18: K1
+- C17 - C18: SD SCK
+- D17 - D18: SD MOSI
+- E17 - E18: SD CS
+- H17 - H18: K2
+- I17 - I18: K3
+- L15 - M15 - N15: Q2 emitter
+- N17 - N18: SD GND lands
 
 ### Bare wire runs (tinned wire, straight, soldered at the listed holes only)
 
-- 2,8 - 2,6: AUD up col 2
-- 1,8 - 1,18: AUD bus col 1
-- 8,21 - 9,21 - 11,21 - 12,21 - 14,21: AMPV row 21
-- 2,13 - 3,13 - 4,13 - 5,13 - 6,13 - 7,13 - 9,13 - 10,13: GND spine row 13
-- 9,13 - 9,16: pin4 GND up
-- 4,13 - 4,17 - 4,20 - 4,23: GND col 4
-- 4,23 - 6,23 - 8,23 - 11,23 - 14,23 - 17,23: GND bottom spine
-- 15,14 - 16,14 - 17,14: GND row 14 right
-- 17,14 - 17,17 - 17,19 - 17,23: GND col 17
+- H02 - F02: AUD up col 2
+- H01 - R01: AUD bus col 1
+- U08 - U09 - U11 - U12 - U14: AMPV row U
+- M02 - M03 - M04 - M05 - M06 - M07 - M09 - M10: GND spine row M
+- M09 - P09: pin4 GND up
+- M04 - Q04 - T04 - W04: GND col 4
+- W04 - W06 - W08 - W11 - W14 - W17: GND bottom spine
+- N15 - N16 - N17: GND row N right
+- N17 - Q17 - S17 - W17: GND col 17
 
 ### Insulated jumpers
 
-- 10,2 to 10,13: GND tie
-- 6,20 to 8,14: N8 to Cf+
-- 10,8 to 13,11: AMP_EN
-- 11,18 to 9,21: VS to AMPV row
-- 13,13 to 12,21: Q1 collector to AMPV row
-- 17,1 to 18,2: MISO jumper
-- 9,3 to 18,6: 3V3 to SD VCC
-- 18,1 to 18,14: SD GND
+- B10 to M10: GND tie
+- T06 to N08: N8 to Cf+
+- H10 to K13: AMP_EN
+- R11 to U09: VS to row U
+- M13 to U12: Q1 collector to row U
+- A17 to B18: MISO jumper
+- C09 to F18: 3V3 to SD VCC
+- A18 to N18: SD GND
 
 ## Nets
 
@@ -236,18 +239,18 @@ Wire pads (a wire from off the board soldered in a hole, with the hole bridged t
 ## Things to know before soldering
 
 - **SD module header** (Ash, 2026-12-20): the module's pins read 3V3, CS, MOSI, SCK, MISO, GND. Fit the header on the module the other way round, so that with the slot pointing right the pins read top to bottom GND, MISO, SCK, MOSI, CS, 3V3. Pins down through the board, module lying above the right edge. SCK, MOSI and CS then bridge straight across to GP2, GP3 and GP4. Only MISO needs a short jumper, because the Zero's SPI0 receive pin is GP0 (or GP4), not GP1.
-- **Headphone sense needs the 10 uF at Chp (5,5 to 3,5).** PLAN.MD's circuit has a DC path from the tip through the
+- **Headphone sense needs the 10 uF at Chp (E05 to E03).** PLAN.MD's circuit has a DC path from the tip through the
   amp's input divider to ground, which would hold the tip near 1.5 V with no plug in. The series cap removes that, so the tip
   floats to 3.3 V with no plug and drops near 0 V with earbuds in. It costs nothing at 63 Hz with the 220 ohm.
 - **Transistor pinouts vary between makers.** Layout assumes E, B, C left to right with the flat face toward the bottom
   edge for both the SS8550 and the 2N3904. Check the markings on your parts (a BC547 is the other way round).
 - **TDA2822M pin 6 (IN2+) goes to ground** and pin 4 to ground. Pin 2 (VS) is the middle pin on the right, enclosed by the
   speaker pads, so its supply leaves by a jumper.
-- **Supply decoupling:** the inventory has no 220 uF, so the amp supply uses 10 uF plus two 100 uF in parallel (210 uF). If a 220 uF turns up, use it in place of Cs2 and Cs3 (one part at col 8 or 14, rows 21 to 22, + on row 21).
+- **Supply decoupling:** the inventory has no 220 uF, so the amp supply uses 10 uF plus two 100 uF in parallel (210 uF). If a 220 uF turns up, use it in place of Cs2 and Cs3 (one part in column 08 or 14, rows U and V, + on row U).
 - **Trimmer:** Ash's is 10k, so Rin is 220k (on hand) instead of PLAN.MD's 47k, which was sized for a 2k trimmer. With the trimmer at its top the divider is about 1/23 against the 1/25 target. For another trimmer value T, use Rin of about 24 x T.
 - **Power switch and 4 x AA holder:** Ash has both (just not listed in the inventory). The switch must break battery + only.
-- **Rb1 sits just under the Zero's lower edge** (row 10). Mount it flat against the board.
-- **Adjacent holes on different nets:** the pin and pad rows next to the Zero (columns 10, 11, 17, 18) and around the amp
+- **Rb1 sits just under the Zero's lower edge** (row J). Mount it flat against the board.
+- **Adjacent holes on different nets:** the pin and pad rows next to the Zero (columns 10, 11, 17 and 18) and around the amp
   are the usual place for solder bridging by accident. The checker lists 49 such pairs, most of them unavoidable on a 2.54 mm grid. Keep
   those joints small and look for strays with a magnifier before powering up.
 - **USB and battery:** D1 and D2 stop USB 5V from pushing current back into the battery wiring, but the battery does drive the

@@ -198,9 +198,9 @@ class Board:
         o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{XW*1.6}" height="{H*1.6}" viewBox="0 0 {XW} {H}" font-family="Arial,sans-serif">']
         o.append(f'<rect x="{0.4 * PITCH}" y="{0.4 * PITCH}" width="{W - 0.8 * PITCH}" height="{H - 0.8 * PITCH}" rx="6" fill="#2d6a4f" stroke="#1b4332"/>')
         for c in range(1, COLS + 1):
-            o.append(f'<text x="{X(c)}" y="{0.35 * PITCH + 4}" font-size="9" fill="#555" text-anchor="middle">{c}</text>')
+            o.append(f'<text x="{X(c)}" y="{0.35 * PITCH + 4}" font-size="9" fill="#ddd" text-anchor="middle">{c:02d}</text>')
         for r in range(1, ROWS + 1):
-            o.append(f'<text x="2" y="{Y(r) + 3}" font-size="9" fill="#555">{r}</text>')
+            o.append(f'<text x="4" y="{Y(r) + 3}" font-size="10" fill="#ddd">{chr(64 + r)}</text>')
         for c in range(1, COLS + 1):
             for r in range(1, ROWS + 1):
                 o.append(f'<circle cx="{X(c)}" cy="{Y(r)}" r="4" fill="#d4af37" stroke="#7a5c00" stroke-width="0.8"/><circle cx="{X(c)}" cy="{Y(r)}" r="1.7" fill="#0b2518"/>')
