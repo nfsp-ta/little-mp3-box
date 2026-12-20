@@ -72,8 +72,9 @@ If more pins are needed later, GP9-GP13 can be reached with soldered jumpers.
 
 - PWM on GP28. Carrier about 88.2 kHz (4 PWM periods per sample at 22.05 kHz), which at the default
   125 MHz system clock gives a TOP of about 1417, roughly 10.5 bits.
-- DMA feeds the PWM compare value, paced by the PWM's wrap, from ping-pong buffers. This is the
-  same approach as PortaSorta's PWM output.
+- DMA feeds the PWM compare value from a ring buffer, paced by the DMA's own timer at the song's
+  sample rate (so any rate works). PortaSorta paces by the PWM wrap instead; with the timer the
+  ring holds four times as long and the carrier doesn't have to divide the sample rate.
 - Volume is applied in software by scaling samples (3 steps, or 6 with Plan B in section 4).
 
 ### RC filter
