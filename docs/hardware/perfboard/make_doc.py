@@ -16,8 +16,8 @@ notes = {
  "Cs3": "Electrolytic, + at the row 21 side", "Cc": "Ceramic 10 uF from the kit is fine (about 1.6 V DC)", "Chp": "Ceramic 10 uF from the kit is fine",
  "U2": "Pin 1 (notch end) at the bottom right: 9,19. Notch faces the bottom edge", "Q1": "Flat face toward the bottom edge: E, B, C left to right",
  "Q2": "Flat face toward the bottom edge: E, B, C left to right", "RV": "3296-style multi-turn, 3 pins in a row, middle pin = wiper. Pin 1 unused",
- "Rin": "220k for Ash's 10k trimmer (top of the trimmer gives about 1/23)", "SD": "Module's own 6-pin header; slot points off the right edge. Order confirmed by Ash",
- "U1": "Soldered on its header pins, USB-C at the top. Do not solder pins GP5 and GP6 (17,6 and 17,7)",
+ "Rin": "220k for Ash's 10k trimmer (top of the trimmer gives about 1/23)", "SD": "Module's own 6-pin header; slot points off the right edge. Order confirmed by Ash: 3V3, CS, MOSI, SCK, MISO, GND top to bottom",
+ "U1": "Soldered on its header pins, USB-C at the top. Do not solder pins GP0 and GP5 (17,1 and 17,6)",
  "Rz1": "Zobel resistor", "Rz2": "Zobel resistor", "Rs": "Headphone sense resistor", "Rhp": "Headphone level resistor (stands upright, leads in adjacent holes)",
  "Rpu": "Stands upright, leads in adjacent holes", "Rb1": "Base resistor for the PNP", "Rb2": "Base resistor for the NPN (from the amp-enable pin)",
  "Chp": "DC block in the headphone branch, see PLAN section 4",
@@ -46,7 +46,7 @@ Vector versions: [top.svg](perfboard/top.svg), [back.svg](perfboard/back.svg).
 - **Parts on top, soldered on the back.** Three kinds of back-side connection:
   - **Bridge:** a blob of solder across holes that touch (rows or columns, never diagonal).
   - **Bare wire:** tinned 22 AWG laid straight along a row or column, soldered only at the listed holes.
-  - **Jumper:** insulated wire between two holes. There are 7.
+  - **Jumper:** insulated wire between two holes. There are 9.
 - **Checked by script:** `python3 docs/hardware/perfboard/make_doc.py` rebuilds the drawings and this file. The check
   confirms every net in the table below is joined and no two nets touch, no bare wire passes over a lead,
   and no two part bodies overlap (using approximate footprints, so test-fit the big parts).
@@ -60,12 +60,13 @@ apart. Measure your Zero against that spacing too.
 
 | Pin | Use | Why it moved |
 | --- | --- | --- |
-| GP0 | OLED key K1: previous | |
+| GP0 | unused | Leave this pin unsoldered, it sits next to the SD VCC pin |
 | GP1 | SD CS | CS can be any pin |
 | GP2 | SD SCK (SPI0) | |
 | GP3 | SD MOSI (SPI0 TX) | |
-| GP4 | SD MISO (SPI0 RX) | GP1 to GP4 line up with the module's header |
-| GP5, GP6 | unused | Leave these two pins unsoldered, they sit next to the SD header pins |
+| GP4 | SD MISO (SPI0 RX) | GP1 to GP4 line up with the module's header, with SCK and MOSI crossed by two short jumpers |
+| GP5 | unused | Leave this pin unsoldered, it sits next to the SD GND pin |
+| GP6 | OLED key K1: previous | |
 | GP7 | OLED key K2: play/pause | |
 | GP8 | OLED key K3: next | |
 | GP14 | Audio PWM, slice 7 channel A | Next to the filter, DMA pacing becomes `PWM_WRAP7` |
@@ -139,7 +140,7 @@ w("""
 
 ## Things to know before soldering
 
-- **SD module header order is confirmed:** top to bottom CS, SCK, MOSI, MISO, VCC, GND with the slot pointing right (silkscreen read left to right with the slot pointing away from you). The module's pins should point down through the board, with the module lying above the board's right edge.
+- **SD module header order** (Ash, 2026-12-20): 3V3, CS, MOSI, SCK, MISO, GND. Mounted with that order running top to bottom, slot pointing right, pins down through the board, module lying above the right edge. CS and MISO bridge straight across. The module has MOSI above SCK, but the Zero's SPI0 pins run SCK (GP2) then MOSI (GP3), so those two cross with short insulated jumpers soldered to the pin joints and the header pins. Mounting the module the other way round gives GND, MISO, SCK, MOSI, CS, 3V3, which does not line up better.
 - **Headphone sense needs the 10 uF at Chp (5,5 to 3,5).** PLAN.MD's circuit has a DC path from the tip through the
   amp's input divider to ground, which would hold the tip near 1.5 V with no plug in. The series cap removes that, so the tip
   floats to 3.3 V with no plug and drops near 0 V with earbuds in. It costs nothing at 63 Hz with the 220 ohm.

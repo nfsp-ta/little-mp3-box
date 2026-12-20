@@ -41,12 +41,13 @@ GP15, GP14 and the right edge reads GP0 to GP8.
 
 | Pin | Use | Notes |
 | --- | --- | --- |
-| GP0 | OLED key K1: previous | Internal pull-up, pressed reads low |
+| GP0 | unused | Pin left unsoldered, it sits next to the SD header |
 | GP1 | SD CS | |
 | GP2 | SD SCK (SPI0) | |
-| GP3 | SD MOSI (SPI0 TX) | |
+| GP3 | SD MOSI (SPI0 TX) | MOSI and SCK cross over two short jumpers to the module's header |
 | GP4 | SD MISO (SPI0 RX) | |
-| GP5, GP6 | unused | Pins left unsoldered, they sit next to the SD header |
+| GP5 | unused | Pin left unsoldered, it sits next to the SD header |
+| GP6 | OLED key K1: previous | Internal pull-up, pressed reads low |
 | GP7 | OLED key K2: play/pause | |
 | GP8 | OLED key K3: next | |
 | GP14 | Audio PWM out | PWM slice 7, channel A |

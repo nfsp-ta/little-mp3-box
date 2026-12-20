@@ -20,7 +20,7 @@ Vector versions: [top.svg](perfboard/top.svg), [back.svg](perfboard/back.svg).
 - **Parts on top, soldered on the back.** Three kinds of back-side connection:
   - **Bridge:** a blob of solder across holes that touch (rows or columns, never diagonal).
   - **Bare wire:** tinned 22 AWG laid straight along a row or column, soldered only at the listed holes.
-  - **Jumper:** insulated wire between two holes. There are 7.
+  - **Jumper:** insulated wire between two holes. There are 9.
 - **Checked by script:** `python3 docs/hardware/perfboard/make_doc.py` rebuilds the drawings and this file. The check
   confirms every net in the table below is joined and no two nets touch, no bare wire passes over a lead,
   and no two part bodies overlap (using approximate footprints, so test-fit the big parts).
@@ -34,12 +34,13 @@ apart. Measure your Zero against that spacing too.
 
 | Pin | Use | Why it moved |
 | --- | --- | --- |
-| GP0 | OLED key K1: previous | |
+| GP0 | unused | Leave this pin unsoldered, it sits next to the SD VCC pin |
 | GP1 | SD CS | CS can be any pin |
 | GP2 | SD SCK (SPI0) | |
 | GP3 | SD MOSI (SPI0 TX) | |
-| GP4 | SD MISO (SPI0 RX) | GP1 to GP4 line up with the module's header |
-| GP5, GP6 | unused | Leave these two pins unsoldered, they sit next to the SD header pins |
+| GP4 | SD MISO (SPI0 RX) | GP1 to GP4 line up with the module's header, with SCK and MOSI crossed by two short jumpers |
+| GP5 | unused | Leave this pin unsoldered, it sits next to the SD GND pin |
+| GP6 | OLED key K1: previous | |
 | GP7 | OLED key K2: play/pause | |
 | GP8 | OLED key K3: next | |
 | GP14 | Audio PWM, slice 7 channel A | Next to the filter, DMA pacing becomes `PWM_WRAP7` |
@@ -60,7 +61,7 @@ OLED keys K1 to K4 are labelled on the module, assumed top to bottom as previous
 
 | Ref | Part | Holes | Notes |
 | --- | --- | --- | --- |
-| U1 | RP2040-Zero | left pins at col 11, rows 1 to 9. Right pins at col 17, rows 1 to 9 | Soldered on its header pins, USB-C at the top. Do not solder pins GP5 and GP6 (17,6 and 17,7) |
+| U1 | RP2040-Zero | left pins at col 11, rows 1 to 9. Right pins at col 17, rows 1 to 9 | Soldered on its header pins, USB-C at the top. Do not solder pins GP0 and GP5 (17,1 and 17,6) |
 | D1 | 1N4148 | A: 3,1, K: 6,1 | Stripe (cathode K) toward the Zero |
 | D2 | 1N4148 | A: 7,1, K: 10,1 | Stripe (cathode K) toward the Zero |
 | Rs | 10k | a: 10,5, b: 6,5 | Headphone sense resistor |
@@ -88,7 +89,7 @@ OLED keys K1 to K4 are labelled on the module, assumed top to bottom as previous
 | Cs1 | 10uF | +: 11,21, -: 11,22 | Electrolytic, + at the row 21 side |
 | Cs2 | 100uF | +: 8,21, -: 8,22 | Electrolytic, + at the row 21 side |
 | Cs3 | 100uF | +: 14,21, -: 14,22 | Electrolytic, + at the row 21 side |
-| SD | microSD module header | CS: 18,2, SCK: 18,3, MOSI: 18,4, MISO: 18,5, VCC: 18,6, GND: 18,7 | Module's own 6-pin header; slot points off the right edge. Order confirmed by Ash |
+| SD | microSD module header | VCC: 18,1, CS: 18,2, MOSI: 18,3, SCK: 18,4, MISO: 18,5, GND: 18,6 | Module's own 6-pin header; slot points off the right edge. Order confirmed by Ash: 3V3, CS, MOSI, SCK, MISO, GND top to bottom |
 
 Wire pads (a wire from off the board soldered in a hole, with the hole bridged to the neighbouring part or pin):
 
@@ -106,7 +107,7 @@ Wire pads (a wire from off the board soldered in a hole, with the hole bridged t
 | speaker - | 10,17 | speaker - |
 | speaker + | 10,19 | speaker + |
 | VB+ wire 2 | 10,11 | same switch output, second wire, for the amp switch |
-| OLED K1 (previous) | 18,1 | OLED K1 |
+| OLED K1 (previous) | 18,7 | OLED K1 |
 | OLED K2 (play/pause) | 18,8 | OLED K2 |
 | OLED K3 (next) | 18,9 | OLED K3 |
 | jack sleeve | 2,13 | headphone jack sleeve |
@@ -158,11 +159,9 @@ Wire pads (a wire from off the board soldered in a hole, with the hole bridged t
 - 8,22 - 8,23: cap - to spine
 - 11,22 - 11,23: cap - to spine
 - 14,22 - 14,23: cap - to spine
-- 17,1 - 18,1: K1
-- 17,2 - 18,2: SD GP1
-- 17,3 - 18,3: SD GP2
-- 17,4 - 18,4: SD GP3
-- 17,5 - 18,5: SD GP4
+- 17,7 - 18,7: K1
+- 17,2 - 18,2: SD CS
+- 17,5 - 18,5: SD MISO
 - 17,8 - 18,8: K2
 - 17,9 - 18,9: K3
 - 15,12 - 15,13 - 15,14: Q2 emitter
@@ -187,8 +186,10 @@ Wire pads (a wire from off the board soldered in a hole, with the hole bridged t
 - 10,8 to 13,11: AMP_EN
 - 11,18 to 9,21: VS to AMPV row
 - 13,13 to 12,21: Q1 collector to AMPV row
-- 9,3 to 18,6: 3V3 to SD VCC
-- 18,7 to 18,14: SD GND
+- 17,4 to 18,3: MOSI crossover
+- 17,3 to 18,4: SCK crossover
+- 9,3 to 18,1: 3V3 to SD VCC
+- 18,6 to 18,14: SD GND
 
 ## Nets
 
@@ -221,7 +222,7 @@ Wire pads (a wire from off the board soldered in a hole, with the hole bridged t
 | AMPV | Q1.C, U2.2, Cs1.+, Cs2.+, Cs3.+ |
 | VB_top | D1.A, W_VB1.w |
 | VB_amp | W_VB2.w, Q1.E, Rpu.a |
-| K1 | U1.GP0, W_K1.w |
+| K1 | U1.GP6, W_K1.w |
 | SD_CS | U1.GP1, SD.CS |
 | SD_SCK | U1.GP2, SD.SCK |
 | SD_MOSI | U1.GP3, SD.MOSI |
@@ -234,7 +235,7 @@ Wire pads (a wire from off the board soldered in a hole, with the hole bridged t
 
 ## Things to know before soldering
 
-- **SD module header order is confirmed:** top to bottom CS, SCK, MOSI, MISO, VCC, GND with the slot pointing right (silkscreen read left to right with the slot pointing away from you). The module's pins should point down through the board, with the module lying above the board's right edge.
+- **SD module header order** (Ash, 2026-12-20): 3V3, CS, MOSI, SCK, MISO, GND. Mounted with that order running top to bottom, slot pointing right, pins down through the board, module lying above the right edge. CS and MISO bridge straight across. The module has MOSI above SCK, but the Zero's SPI0 pins run SCK (GP2) then MOSI (GP3), so those two cross with short insulated jumpers soldered to the pin joints and the header pins. Mounting the module the other way round gives GND, MISO, SCK, MOSI, CS, 3V3, which does not line up better.
 - **Headphone sense needs the 10 uF at Chp (5,5 to 3,5).** PLAN.MD's circuit has a DC path from the tip through the
   amp's input divider to ground, which would hold the tip near 1.5 V with no plug in. The series cap removes that, so the tip
   floats to 3.3 V with no plug and drops near 0 V with earbuds in. It costs nothing at 63 Hz with the 220 ohm.
