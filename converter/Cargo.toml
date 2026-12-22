@@ -1,0 +1,15 @@
+[package]
+name = "mp3box-converter"
+version = "0.1.0"
+edition = "2024"
+description = "Turns songs and pictures into little-mp3-box's WAV and .pic files"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mp3box-format = { path = "../format" }
+gif = "0.13"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.129"
