@@ -6,32 +6,32 @@
 <rect x="330" y="90" width="230" height="530" rx="4" fill="#f4f8ff" stroke="#222" stroke-width="1.5"/>
 <text x="445" y="112" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">RP2040-Zero</text>
 <path d="M260,140 L330,140" class="w"/>
-<text x="338" y="144" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP2 SDA (I2C1)</text>
+<text x="338" y="144" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP26 SDA (I2C1)</text>
 <path d="M260,166 L330,166" class="w"/>
-<text x="338" y="170" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP3 SCL (I2C1)</text>
+<text x="338" y="170" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP27 SCL (I2C1)</text>
 <path d="M260,230 L330,230" class="w"/>
-<text x="338" y="234" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP4 MISO (SPI0 RX)</text>
+<text x="338" y="234" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP0 MISO (SPI0 RX)</text>
 <path d="M260,256 L330,256" class="w"/>
-<text x="338" y="260" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP5 CS (SD)</text>
+<text x="338" y="260" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP4 CS (SD)</text>
 <path d="M260,282 L330,282" class="w"/>
-<text x="338" y="286" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP6 SCK (SPI0)</text>
+<text x="338" y="286" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP2 SCK (SPI0)</text>
 <path d="M260,308 L330,308" class="w"/>
-<text x="338" y="312" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP7 MOSI (SPI0 TX)</text>
+<text x="338" y="312" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP3 MOSI (SPI0 TX)</text>
 <path d="M260,378 L330,378" class="w"/>
-<text x="338" y="382" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP8 button 1</text>
+<text x="338" y="382" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP6 button 1</text>
 <path d="M260,404 L330,404" class="w"/>
-<text x="338" y="408" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP15 button 2</text>
+<text x="338" y="408" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP7 button 2</text>
 <path d="M260,430 L330,430" class="w"/>
-<text x="338" y="434" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP26 button 3</text>
+<text x="338" y="434" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP8 button 3</text>
 <path d="M260,456 L330,456" class="w"/>
-<text x="338" y="460" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP14 button 4</text>
+<text x="338" y="460" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP29 button 4</text>
 <path d="M260,540 L330,540" class="w"/>
-<text x="338" y="544" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP0 UART0 TX</text>
+<text x="338" y="544" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP1 unused (leave unsoldered)</text>
 <path d="M260,566 L330,566" class="w"/>
-<text x="338" y="570" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP1 UART0 RX</text>
-<text x="552" y="134" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#222">GP28 PWM audio out</text>
-<text x="552" y="254" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#222">GP29 headphone sense</text>
-<text x="552" y="424" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#222">GP27 amp enable</text>
+<text x="338" y="570" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#222">GP5 unused (leave unsoldered)</text>
+<text x="552" y="134" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#222">GP14 PWM audio out</text>
+<text x="552" y="254" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#222">GP28 headphone sense</text>
+<text x="552" y="424" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="end" fill="#222">GP15 amp enable</text>
 <path d="M400,90 L400,70" class="w"/>
 <text x="400" y="64" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#222">3V3</text>
 <path d="M420,620 L420,740" class="w"/>
@@ -173,7 +173,7 @@
 <path d="M620,250 L625,250 L630,242 L640,258 L650,242 L660,258 L670,242 L675,250 L680,250" class="w"/>
 <text x="620" y="236" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222">R4 10 kΩ</text>
 <path d="M680,250 L1130,250" class="w"/>
-<text x="690" y="266" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555">sense: internal pull-up on GP29</text>
+<text x="690" y="266" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555">sense: internal pull-up on GP28</text>
 <text x="1140" y="235" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555">headphone feed: tip + ring both</text>
 <text x="1140" y="247" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555">through R3, sleeve to GND</text>
 <path d="M900,130 L900,310" class="w"/>
@@ -357,7 +357,7 @@
 <path d="M732,945 L748,945" class="w"/>
 <path d="M736,950 L744,950" class="w"/>
 <text x="670" y="902" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#222">Q2 2N3904</text>
-<text x="760" y="920" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555">NPN, from GP27</text>
+<text x="760" y="920" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555">NPN, from GP15</text>
 <path d="M900,866 V894" class="w" stroke-width="3"/>
 <path d="M900,873 L920,853" class="w"/>
 <path d="M900,887 L920,907" class="w"/>
@@ -368,10 +368,10 @@
 <text x="940" y="922" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#555">VAMP (battery through Q1)</text>
 <text x="1330" y="925" font-family="Helvetica, Arial, sans-serif" font-size="10" text-anchor="start" fill="#222"></text>
 <text x="20" y="990" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#222">Notes</text>
-<text x="20" y="1012" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222">1. Audio: samples are PWM'd on GP28 at about 88 kHz, filtered by R1/C1/R2/C2, AC-coupled by C3 (+ toward the filter). Both the speaker divider and the headphone resistor hang off the C3 output.</text>
+<text x="20" y="1012" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222">1. Audio: samples are PWM'd on GP14 at about 88 kHz, filtered by R1/C1/R2/C2, AC-coupled by C3 (+ toward the filter). Both the speaker divider and the headphone resistor hang off the C3 output.</text>
 <text x="20" y="1030" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222">2. Amp input: R5 and trimmer RV1 divide the filter output down to about 1/25 at most. RV1's value is not known yet; scale R5 so the trimmer at its top gives about 1/25 (PLAN.MD section 3).</text>
-<text x="20" y="1048" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222">3. Amp power: GP27 high turns on Q2, which pulls Q1's base down through R8. R8 and R9 are sized at milestone 6 once the amp's peak current is measured. Amp is off while paused and while headphones are in.</text>
+<text x="20" y="1048" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222">3. Amp power: GP15 high turns on Q2, which pulls Q1's base down through R8. R8 and R9 are sized at milestone 6 once the amp's peak current is measured. Amp is off while paused and while headphones are in.</text>
 <text x="20" y="1066" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222">4. Power: switch, then D1 + D2 (stripe toward the board) to the 5V pin, and the battery straight to Q1. Common ground everywhere. Do not connect USB and batteries together until backfeed is checked.</text>
 <text x="20" y="1084" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222">5. Not drawn: the onboard WS2812 LED (GP16), unused GP9-GP13. Pin numbers on U1 are the DIP-8 pin numbers (1 OUT1, 2 Vs, 3 OUT2, 4 GND, 5 IN2-, 6 IN2+, 7 IN1+, 8 IN1-). Zero pins are named by GPIO number.</text>
-<text x="20" y="1102" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222">6. Check before building: with RV1 and R5 hanging off the C3 output, the jack's tip sits near GND for DC, which the Plan A plug sensing (R4 to GP29) may not tolerate. See the thread.</text>
+<text x="20" y="1102" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#222">6. Not drawn: the perfboard adds a 10 uF series cap in the headphone branch, after R5, so the tip is DC-isolated and Plan A sensing (R4 to GP28) works. See docs/hardware/perfboard.md.</text>
 </svg>
