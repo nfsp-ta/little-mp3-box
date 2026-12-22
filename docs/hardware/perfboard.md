@@ -56,9 +56,7 @@ apart. Measure your Zero against that spacing too.
 
 The debug UART from PLAN.MD is gone, because every long-edge pin is now used. Log over USB instead.
 
-**Firmware to change** (firmware PR #4 uses the old map): the button pins, the SD SPI pins and CS, the I2C1 pins,
-the PWM pin and slice (GP14, slice 7) with its DMA request, the amp enable pin, and the headphone sense pin. The
-OLED keys K1 to K4 are labelled on the module, assumed top to bottom as previous, play/pause, next, volume.
+**Firmware:** the merged firmware (PR #4) already used the first draft of this map. This PR changes it to match the final layout: SD MISO on GP0 and CS on GP4, and the previous key on GP6. `cargo check` passes. The OLED keys K1 to K4 are labelled on the module, assumed top to bottom as previous, play/pause, next, volume.
 
 ## Parts
 

@@ -80,13 +80,13 @@ async fn main(spawner: Spawner) {
     spawner.spawn(led::led_task(led).unwrap());
     led::set(led::State::Busy);
 
-    // SD card on SPI0: SCK GP2, MOSI GP3, MISO GP4, CS GP1. Only core 1 uses it.
+    // SD card on SPI0: SCK GP2, MOSI GP3, MISO GP0, CS GP4. Only core 1 uses it.
     let mut sd_config = spi::Config::default();
     sd_config.frequency = 400_000;
-    let sd_spi = Spi::new_blocking(p.SPI0, p.PIN_2, p.PIN_3, p.PIN_4, sd_config);
+    let sd_spi = Spi::new_blocking(p.SPI0, p.PIN_2, p.PIN_3, p.PIN_0, sd_config);
     let card = CARD.init(Card::new(
         sd_spi::SdSpi::new(sd_spi),
-        Output::new(p.PIN_1, Level::High),
+        Output::new(p.PIN_4, Level::High),
     ));
 
     let (pwm_slice, pwm_pin, audio_dma) = (p.PWM_SLICE7, p.PIN_14, p.DMA_CH2);
@@ -102,7 +102,7 @@ async fn main(spawner: Spawner) {
     );
 
     // The OLED module's keys K1 to K4, top to bottom.
-    spawner.spawn(buttons::button_task(Button::Previous, Input::new(p.PIN_0, Pull::Up)).unwrap());
+    spawner.spawn(buttons::button_task(Button::Previous, Input::new(p.PIN_6, Pull::Up)).unwrap());
     spawner.spawn(buttons::button_task(Button::PlayPause, Input::new(p.PIN_7, Pull::Up)).unwrap());
     spawner.spawn(buttons::button_task(Button::Next, Input::new(p.PIN_8, Pull::Up)).unwrap());
     spawner.spawn(buttons::button_task(Button::Volume, Input::new(p.PIN_29, Pull::Up)).unwrap());

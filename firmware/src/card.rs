@@ -1,4 +1,4 @@
-//! The SD card on SPI0 (CS GP1, SCK GP2, MOSI GP3, MISO GP4): FAT16 or FAT32, songs and pictures
+//! The SD card on SPI0 (CS GP4, SCK GP2, MOSI GP3, MISO GP0): FAT16 or FAT32, songs and pictures
 //! in the root folder (PLAN.MD section 6). Only core 1 uses it.
 //!
 //! The card setup is sloppy-sampler's: embedded-sdmmc over its fast SPI transfers, no CRC check on

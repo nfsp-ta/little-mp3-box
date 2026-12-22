@@ -1,4 +1,4 @@
-//! The display module's 4 buttons (K1 to K4 on GP0, GP7, GP8, GP29), top to bottom: previous,
+//! The display module's 4 buttons (K1 to K4 on GP6, GP7, GP8, GP29), top to bottom: previous,
 //! play/pause, next, volume. Internal
 //! pull-ups; pressed reads low. A press is reported as soon as it is debounced, not on release, so
 //! something happens right away. There are no holds or combinations.

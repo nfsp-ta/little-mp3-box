@@ -1,8 +1,8 @@
 # little-mp3-box firmware
 
 Embassy application for the RP2040-Zero. Pins follow the perfboard pin map in
-[PLAN.MD](../PLAN.MD), section 2: SD on SPI0 (CS GP1, SCK GP2, MOSI GP3, MISO GP4), display on
-I2C1 (SDA GP26, SCL GP27), keys K1 to K4 on GP0, GP7, GP8 and GP29, audio PWM on GP14, amp enable
+[PLAN.MD](../PLAN.MD), section 2: SD on SPI0 (CS GP4, SCK GP2, MOSI GP3, MISO GP0), display on
+I2C1 (SDA GP26, SCL GP27), keys K1 to K4 on GP6, GP7, GP8 and GP29, audio PWM on GP14, amp enable
 on GP15, headphone sense on GP28, LED on GP16.
 
 This is its own Cargo project (not part of the workspace) because it builds for the RP2040's
